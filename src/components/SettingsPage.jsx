@@ -8,6 +8,7 @@ import {
   Monitor,
   Moon,
   RotateCcw,
+  ScrollText,
   Settings as SettingsIcon,
   Sun,
   Upload,
@@ -138,6 +139,46 @@ function SegmentedControl({ options, value, onChange, ariaLabel }) {
           </button>
         );
       })}
+    </div>
+  );
+}
+
+/**
+ * A single legal document, collapsed by default so three paragraphs-long
+ * documents don't turn the settings page into a wall of text on first load.
+ */
+function LegalDocument({ titleKey, paragraphsKey }) {
+  const { t } = useApp();
+  const [isOpen, setIsOpen] = useState(false);
+
+  // Non-string leaves pass through `t()` unchanged, so this resolves to the
+  // actual paragraph array rather than a single interpolated string.
+  const paragraphs = t(paragraphsKey);
+
+  return (
+    <div className="rounded-xl border border-slate-800 bg-slate-900 overflow-hidden">
+      <button
+        type="button"
+        onClick={() => setIsOpen((current) => !current)}
+        aria-expanded={isOpen}
+        className="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left text-xs font-semibold text-slate-200 hover:bg-slate-800/60 transition-colors"
+      >
+        <span>{t(titleKey)}</span>
+        <span className="text-amber-400 text-[11px] font-medium shrink-0">
+          {isOpen ? t('legal.hide') : t('legal.read')}
+        </span>
+      </button>
+
+      {isOpen && Array.isArray(paragraphs) && (
+        <div className="px-3 pb-3 pt-1 space-y-2 text-[11px] text-slate-400 leading-relaxed max-h-72 overflow-y-auto border-t border-slate-800">
+          {/* Static, unordered content with no identity of its own — an index
+              key is correct here, matching the convention already used for
+              the CRT solver's congruence rows. */}
+          {paragraphs.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -409,6 +450,14 @@ export default function SettingsPage() {
           >
             {t('settings.resetEverything')}
           </button>
+        </div>
+      </Section>
+
+      <Section icon={ScrollText} title={t('legal.sectionTitle')} description={t('legal.sectionHelp')}>
+        <div className="space-y-2">
+          <LegalDocument titleKey="legal.privacyPolicy.title" paragraphsKey="legal.privacyPolicy.paragraphs" />
+          <LegalDocument titleKey="legal.terms.title" paragraphsKey="legal.terms.paragraphs" />
+          <LegalDocument titleKey="legal.disclaimer.title" paragraphsKey="legal.disclaimer.paragraphs" />
         </div>
       </Section>
     </div>

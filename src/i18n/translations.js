@@ -1034,6 +1034,42 @@ export const translations = {
         },
       },
     },
+
+    legal: {
+      sectionTitle: 'Legal',
+      sectionHelp: 'Privacy policy, terms of use, and an accuracy disclaimer.',
+      read: 'Read',
+      hide: 'Hide',
+      privacyPolicy: {
+        title: 'Privacy Policy',
+        paragraphs: [
+          'Number Theory Lab collects no personal data and makes no network requests of any kind. It requests no browser permissions beyond what a normal web page already has.',
+          'The only data it stores is what you type into the solvers and the preferences you choose — language, theme, computation limits, startup defaults, and calculation history. All of it stays in your browser’s local storage, on your device, and is never transmitted anywhere.',
+          'There is no analytics, no tracking, no cookies, and no third-party service of any kind built into the extension.',
+          'You control this data fully: clear your history or reset every preference at any time from the Settings page. Uninstalling the extension deletes everything it stored.',
+          'This policy applies to Number Theory Lab version 1.0.0 and later.',
+        ],
+      },
+      terms: {
+        title: 'Terms & Conditions',
+        paragraphs: [
+          'Number Theory Lab is provided as a free educational tool for exploring elementary number theory. By installing or using it, you agree to these terms.',
+          'The extension is provided "as is", without warranty of any kind, express or implied. The developer makes no guarantee that it is fault-free, uninterrupted, or fit for any particular purpose.',
+          'To the fullest extent permitted by law, the developer is not liable for any damages, losses, or consequences — direct or indirect — arising from your use of, or inability to use, this extension, including any decisions made based on its output.',
+          'The extension’s source code is released under the MIT License and may be used, modified, and redistributed under that license’s terms.',
+          'These terms may be updated as the extension evolves; continued use after an update constitutes acceptance of the revised terms.',
+        ],
+      },
+      disclaimer: {
+        title: 'Accuracy Disclaimer',
+        paragraphs: [
+          'Number Theory Lab’s solvers are computational tools, not a substitute for independent verification. While every core algorithm is tested against brute-force reference implementations, no software is guaranteed to be error-free.',
+          'For very large inputs, some solvers intentionally stop early once configured computation limits are reached (adjustable in Settings) and say so rather than return an incomplete result silently — but always check the assumptions behind any answer you rely on.',
+          'Treat every result as advisory, not authoritative. Do not rely on this extension as the sole basis for graded coursework, published research, security-sensitive computations (such as cryptographic key generation), or any other context where an incorrect answer would have real consequences.',
+          'If you find a calculation that appears wrong, please verify it independently and, if confirmed, treat it as a bug to be reported rather than assume it is correct.',
+        ],
+      },
+    },
   },
 
   tr: {
@@ -2070,6 +2106,42 @@ export const translations = {
           details:
             'n çarpanlarına ayrılmadan karşılıklılıkla hesaplanabilir. Dikkat: (a/n) = +1 olması a’nın n modülüne göre karesel kalan olduğunu göstermez; yalnızca (a/n) = −1 olmadığını kanıtlar.',
         },
+      },
+    },
+
+    legal: {
+      sectionTitle: 'Yasal',
+      sectionHelp: 'Gizlilik politikası, kullanım şartları ve doğruluk uyarısı.',
+      read: 'Oku',
+      hide: 'Gizle',
+      privacyPolicy: {
+        title: 'Gizlilik Politikası',
+        paragraphs: [
+          'Number Theory Lab hiçbir kişisel veri toplamaz ve herhangi bir ağ isteği göndermez. Sıradan bir web sayfasının zaten sahip olduğu izinlerin ötesinde hiçbir tarayıcı izni istemez.',
+          'Sakladığı tek veri, çözücülere girdiğiniz değerler ve seçtiğiniz tercihlerdir — dil, tema, hesaplama sınırları, açılış ayarları ve hesaplama geçmişi. Bunların tamamı yalnızca tarayıcınızın yerel depolamasında, kendi cihazınızda tutulur ve hiçbir yere iletilmez.',
+          'Eklentide analitik, izleme, çerez veya herhangi bir üçüncü taraf hizmeti bulunmaz.',
+          'Bu verileri tamamen siz kontrol edersiniz: Ayarlar sayfasından istediğiniz zaman geçmişinizi temizleyebilir veya tüm tercihleri sıfırlayabilirsiniz. Eklentiyi kaldırmak, sakladığı her şeyi siler.',
+          'Bu politika, Number Theory Lab’ın 1.0.0 ve sonraki sürümleri için geçerlidir.',
+        ],
+      },
+      terms: {
+        title: 'Kullanım Şartları',
+        paragraphs: [
+          'Number Theory Lab, temel sayılar teorisini keşfetmek için sunulan ücretsiz bir eğitim aracıdır. Bu eklentiyi kurarak veya kullanarak bu şartları kabul etmiş olursunuz.',
+          'Eklenti, açık veya zımni hiçbir garanti verilmeksizin "olduğu gibi" sunulur. Geliştirici, hatasız, kesintisiz olduğuna veya belirli bir amaca uygun olduğuna dair hiçbir garanti vermez.',
+          'Yasaların izin verdiği azami ölçüde, geliştirici bu eklentiyi kullanmanızdan veya kullanamamanızdan — çıktısına dayanarak verdiğiniz kararlar dahil — doğan hiçbir doğrudan veya dolaylı zarardan sorumlu tutulamaz.',
+          'Eklentinin kaynak kodu MIT Lisansı altında yayımlanmıştır ve bu lisansın koşulları altında kullanılabilir, değiştirilebilir ve yeniden dağıtılabilir.',
+          'Bu şartlar, eklenti geliştikçe güncellenebilir; bir güncellemeden sonra kullanıma devam etmek, güncellenmiş şartların kabul edildiği anlamına gelir.',
+        ],
+      },
+      disclaimer: {
+        title: 'Doğruluk Uyarısı',
+        paragraphs: [
+          'Number Theory Lab’ın çözücüleri hesaplama araçlarıdır, bağımsız doğrulamanın yerini tutmaz. Her temel algoritma kaba kuvvet referans uygulamalarına karşı test edilmiş olsa da, hiçbir yazılımın hatasız olacağı garanti edilemez.',
+          'Çok büyük girdilerde bazı çözücüler, yapılandırılmış hesaplama sınırlarına ulaşıldığında (Ayarlar’dan değiştirilebilir) kasıtlı olarak erken durur ve eksik bir sonucu sessizce döndürmek yerine bunu açıkça belirtir — yine de dayandığınız her sonucun varsayımlarını kontrol edin.',
+          'Her sonucu kesin değil, tavsiye niteliğinde kabul edin. Bu eklentiyi notlandırılan ödevler, yayımlanan araştırmalar, güvenlik açısından hassas hesaplamalar (kriptografik anahtar üretimi gibi) veya yanlış bir cevabın gerçek sonuçları olacağı başka herhangi bir bağlamda tek dayanak olarak kullanmayın.',
+          'Yanlış görünen bir hesaplama bulursanız, lütfen bağımsız olarak doğrulayın ve doğrulanırsa bunu doğru kabul etmek yerine bildirilmesi gereken bir hata olarak değerlendirin.',
+        ],
       },
     },
   },
