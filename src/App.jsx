@@ -29,7 +29,7 @@ import FactoringSolver from './components/Solvers/FactoringSolver';
 import ArithmeticFunctionsSolver from './components/Solvers/ArithmeticFunctionsSolver';
 import PrimeDistributionSolver from './components/Solvers/PrimeDistributionSolver';
 
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.1.1';
 
 /** A lookup table beats a dozen chained `&&` expressions in the render tree. */
 const SOLVERS = {

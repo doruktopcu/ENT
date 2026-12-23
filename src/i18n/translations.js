@@ -1063,7 +1063,7 @@ export const translations = {
       disclaimer: {
         title: 'Accuracy Disclaimer',
         paragraphs: [
-          'Number Theory Lab’s solvers are computational tools, not a substitute for independent verification. While every core algorithm is tested against brute-force reference implementations, no software is guaranteed to be error-free.',
+          'Number Theory Lab’s solvers are computational tools, not a substitute for independent verification. While most core algorithms are tested against brute-force reference implementations and the rest against known values, no software is guaranteed to be error-free.',
           'For very large inputs, some solvers intentionally stop early once configured computation limits are reached (adjustable in Settings) and say so rather than return an incomplete result silently — but always check the assumptions behind any answer you rely on.',
           'Treat every result as advisory, not authoritative. Do not rely on this extension as the sole basis for graded coursework, published research, security-sensitive computations (such as cryptographic key generation), or any other context where an incorrect answer would have real consequences.',
           'If you find a calculation that appears wrong, please verify it independently and, if confirmed, treat it as a bug to be reported rather than assume it is correct.',
@@ -2137,7 +2137,7 @@ export const translations = {
       disclaimer: {
         title: 'Doğruluk Uyarısı',
         paragraphs: [
-          'Number Theory Lab’ın çözücüleri hesaplama araçlarıdır, bağımsız doğrulamanın yerini tutmaz. Her temel algoritma kaba kuvvet referans uygulamalarına karşı test edilmiş olsa da, hiçbir yazılımın hatasız olacağı garanti edilemez.',
+          'Number Theory Lab’ın çözücüleri hesaplama araçlarıdır, bağımsız doğrulamanın yerini tutmaz. Temel algoritmaların çoğu kaba kuvvet referans uygulamalarına, kalanları da bilinen değerlere karşı test edilmiş olsa da, hiçbir yazılımın hatasız olacağı garanti edilemez.',
           'Çok büyük girdilerde bazı çözücüler, yapılandırılmış hesaplama sınırlarına ulaşıldığında (Ayarlar’dan değiştirilebilir) kasıtlı olarak erken durur ve eksik bir sonucu sessizce döndürmek yerine bunu açıkça belirtir — yine de dayandığınız her sonucun varsayımlarını kontrol edin.',
           'Her sonucu kesin değil, tavsiye niteliğinde kabul edin. Bu eklentiyi notlandırılan ödevler, yayımlanan araştırmalar, güvenlik açısından hassas hesaplamalar (kriptografik anahtar üretimi gibi) veya yanlış bir cevabın gerçek sonuçları olacağı başka herhangi bir bağlamda tek dayanak olarak kullanmayın.',
           'Yanlış görünen bir hesaplama bulursanız, lütfen bağımsız olarak doğrulayın ve doğrulanırsa bunu doğru kabul etmek yerine bildirilmesi gereken bir hata olarak değerlendirin.',

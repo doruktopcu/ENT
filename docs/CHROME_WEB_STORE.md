@@ -1,13 +1,13 @@
-# Chrome Web Store submission — Number Theory Lab 1.1.0
+# Chrome Web Store submission — Number Theory Lab 1.1.1
 
 Everything the Developer Dashboard asks for, ready to paste. Upload package:
-`release/number-theory-lab-1.1.0.zip`, built with `npm run package`.
+`release/number-theory-lab-1.1.1.zip`, built with `npm run package`.
 
 ## Package
 
 | Item | Value |
 | --- | --- |
-| Manifest | V3, version `1.1.0` |
+| Manifest | V3, version `1.1.1` |
 | Permissions | **None** (no `permissions`, `host_permissions` or content scripts) |
 | Remote code | None — React, KaTeX, fonts and styles are bundled |
 | Network requests | None. The only URLs are reference links the user clicks (Wikipedia, MathWorld, the free online textbook) |
