@@ -22,16 +22,18 @@ function copyExtensionManifest() {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), copyExtensionManifest()],
+// `--mode app` builds the web layer for the native apps into dist-app/ and
+// leaves the committed extension build in dist/ untouched.
+export default defineConfig(({ mode }) => ({
+  plugins: [react(), ...(mode === 'app' ? [] : [copyExtensionManifest()])],
   build: {
-    outDir: 'dist',
+    outDir: mode === 'app' ? 'dist-app' : 'dist',
     // Chrome cannot evaluate source maps for an unpacked extension page and
     // shipping them would leak the full source into the published package.
     sourcemap: false,
     rollupOptions: {
       input: {
-        popup: resolve(rootDir, 'popup.html'),
+        ...(mode === 'app' ? {} : { popup: resolve(rootDir, 'popup.html') }),
         laboratory: resolve(rootDir, 'index.html'),
       },
       output: {
@@ -48,4 +50,4 @@ export default defineConfig({
     },
     chunkSizeWarningLimit: 700,
   },
-});
+}));

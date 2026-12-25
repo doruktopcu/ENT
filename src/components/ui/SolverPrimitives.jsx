@@ -2,6 +2,7 @@ import React, { useId } from 'react';
 import { AlertTriangle, Calculator, Check, Info, Save } from 'lucide-react';
 import MathRender from '../MathRender';
 import { useApp } from '../../context/AppContext';
+import { INTEGER_INPUT_MODE } from '../../utils/platform';
 
 /** Labelled integer input. Uses inputMode so mobile keyboards show digits. */
 export function IntegerField({ label, value, onChange, placeholder, invalid = false, className = '' }) {
@@ -15,7 +16,7 @@ export function IntegerField({ label, value, onChange, placeholder, invalid = fa
       <input
         id={id}
         type="text"
-        inputMode="numeric"
+        inputMode={INTEGER_INPUT_MODE}
         autoComplete="off"
         spellCheck={false}
         value={value}

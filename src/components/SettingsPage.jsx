@@ -16,6 +16,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { NUMERIC_SETTINGS, STARTUP_TABS, clampSetting } from '../config/settings';
 import { TOPICS } from '../config/topics';
+import { INTEGER_INPUT_MODE, saveTextFile } from '../utils/platform';
 
 const LANGUAGES = [
   { id: 'en', flag: '🇬🇧', label: 'English' },
@@ -96,7 +97,7 @@ function NumberSetting({ settingKey, label, hint }) {
       <input
         id={id}
         type="number"
-        inputMode="numeric"
+        inputMode={INTEGER_INPUT_MODE}
         min={bounds.min}
         max={bounds.max}
         step={bounds.step}
@@ -206,18 +207,14 @@ export default function SettingsPage() {
 
   const announce = (tone, message) => setNotice({ tone, message });
 
-  const handleExport = () => {
-    const blob = new Blob([exportHistory()], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `ent-lab-history-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    // Revoking immediately can cancel the download in some browsers.
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    announce('ok', t('settings.exportDone', { count: history.length }));
+  const handleExport = async () => {
+    const filename = `ent-lab-history-${new Date().toISOString().slice(0, 10)}.json`;
+    try {
+      const saved = await saveTextFile(filename, exportHistory());
+      if (saved) announce('ok', t('settings.exportDone', { count: history.length }));
+    } catch {
+      announce('error', t('settings.exportFailed'));
+    }
   };
 
   const handleImportFile = async (event) => {

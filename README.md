@@ -91,6 +91,7 @@ npm run dev
 | `npm test` | Run the engine, settings and i18n test suites |
 | `npm run lint` | ESLint (React, hooks and jsx-a11y rules) |
 | `npm run lint:fix` | ESLint with autofix |
+| `npm run build:app` | Build the web layer for the iOS / Android / Mac apps and sync it (see [docs/APP_STORES.md](docs/APP_STORES.md)) |
 | `npm run icons` | Regenerate `public/icons` at 16/48/128 px |
 
 ### Testing

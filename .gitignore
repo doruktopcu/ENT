@@ -7,6 +7,9 @@ node_modules/
 .vite/
 *.local
 
+# Web layer for the native apps (npm run build:app)
+dist-app/
+
 # Packaged extension artifacts
 *.zip
 *.crx

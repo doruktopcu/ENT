@@ -253,15 +253,18 @@ html.light .glass-panel-gold {
 }
 
 /* Inputs */
-.math-input {
-  background: rgb(var(--bg-input));
-  border: 1px solid rgb(var(--border-color));
-  color: rgb(var(--c-slate-100));
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.5rem;
-  font-family: var(--font-mono);
-  outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+/* In the components layer so utilities such as `pl-10` can override it. */
+@layer components {
+  .math-input {
+    background: rgb(var(--bg-input));
+    border: 1px solid rgb(var(--border-color));
+    color: rgb(var(--c-slate-100));
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    font-family: var(--font-mono);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
 }
 
 .math-input:focus-visible {
@@ -344,4 +347,39 @@ html.light .gold-gradient-text {
   .glass-card:hover {
     transform: none;
   }
+}
+
+/* Native apps draw under the notch, status bar and home indicator. */
+html.native-app body {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+/* iOS zooms the page when focusing a field with text smaller than 16px. */
+@media (max-width: 1023px) {
+  html.native-app input:not([type='checkbox']):not([type='radio']),
+  html.native-app select {
+    font-size: 16px;
+  }
+}
+
+/* Blurring is costly in mobile web views, and these panels sit on a flat
+   background where it is barely visible. */
+html.native-app :is(.glass-panel, .glass-panel-gold) {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Scrolled content must not show through behind the clock and notch. */
+html.native-app body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top);
+  background: rgb(var(--bg-primary));
+  z-index: 50;
+}
+
+.solver-anchor {
+  scroll-margin-top: calc(env(safe-area-inset-top) + 0.75rem);
 }

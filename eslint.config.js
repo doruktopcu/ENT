@@ -13,7 +13,7 @@ import jsxA11y from 'eslint-plugin-jsx-a11y';
  */
 export default [
   {
-    ignores: ['dist/**', 'node_modules/**', 'coverage/**'],
+    ignores: ['dist/**', 'dist-app/**', 'ios/**', 'android/**', 'node_modules/**', 'coverage/**'],
   },
 
   js.configs.recommended,

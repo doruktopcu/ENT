@@ -9,6 +9,7 @@ import React, {
 } from 'react';
 import { SUPPORTED_LANGUAGES, translations } from '../i18n/translations';
 import { DEFAULT_SETTINGS, engineOptions, normaliseSettings } from '../config/settings';
+import { syncSystemBars } from '../utils/platform';
 
 const AppContext = createContext(null);
 
@@ -116,6 +117,7 @@ export function AppProvider({ children }) {
       root.classList.add('theme-switching');
       root.classList.toggle('dark', isDark);
       root.classList.toggle('light', !isDark);
+      syncSystemBars(isDark);
 
       // A timer, not requestAnimationFrame: rAF is paused while the page is
       // hidden, which would leave transitions suppressed indefinitely.

@@ -6,6 +6,10 @@ import App from './App';
 // for its stylesheet (offline use + no third-party request on popup open).
 import 'katex/dist/katex.min.css';
 import './index.css';
+import { IS_APP } from './utils/platform';
+
+// Scopes the notch padding and touch-input rules in index.css to native apps.
+if (IS_APP) document.documentElement.classList.add('native-app');
 
 const container = document.getElementById('root');
 

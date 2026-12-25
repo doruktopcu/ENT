@@ -8,18 +8,27 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test \"src/**/*.test.js\"",
+    "build:app": "vite build --mode app && cap sync",
+    "icons:app": "node scripts/generate_icons.js --app",
     "icons": "node scripts/generate_icons.js",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "package": "npm test && npm run lint && npm run build && mkdir -p release && rm -f release/number-theory-lab-$npm_package_version.zip && cd dist && zip -qrX ../release/number-theory-lab-$npm_package_version.zip . -x '.*' -x '*/.*'"
   },
   "dependencies": {
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/app": "^8.1.3",
+    "@capacitor/core": "^8.7.2",
+    "@capacitor/filesystem": "^8.1.7",
+    "@capacitor/ios": "^8.7.2",
+    "@capacitor/share": "^8.0.4",
     "katex": "^0.16.11",
     "lucide-react": "^0.469.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.7.2",
     "@eslint/js": "^9.39.5",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",

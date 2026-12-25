@@ -3,6 +3,7 @@ import { CheckCircle, Plus, Trash2 } from 'lucide-react';
 import { parseBigInt, solveCRT } from '../../utils/numberTheoryEngine';
 import MathRender from '../MathRender';
 import { useApp } from '../../context/AppContext';
+import { INTEGER_INPUT_MODE } from '../../utils/platform';
 import { useAutoSaveHistory, useSolverState } from '../../hooks/useSolverState';
 import {
   EngineMessage,
@@ -76,7 +77,7 @@ export default function ChineseRemainderSolver() {
                 {/* Rows saved before coefficients existed have no `c`. */}
                 <input
                   type="text"
-                  inputMode="numeric"
+                  inputMode={INTEGER_INPUT_MODE}
                   autoComplete="off"
                   value={congruence.c ?? '1'}
                   aria-label={`${t('fields.coefficientC')} #${index + 1}`}
@@ -87,7 +88,7 @@ export default function ChineseRemainderSolver() {
                 <span className="text-xs text-slate-400 font-mono shrink-0">x ≡</span>
                 <input
                   type="text"
-                  inputMode="numeric"
+                  inputMode={INTEGER_INPUT_MODE}
                   autoComplete="off"
                   value={congruence.a}
                   aria-label={`${t('fields.remainderA')} #${index + 1}`}
@@ -98,7 +99,7 @@ export default function ChineseRemainderSolver() {
                 <span className="text-xs text-slate-400 font-mono shrink-0">(mod</span>
                 <input
                   type="text"
-                  inputMode="numeric"
+                  inputMode={INTEGER_INPUT_MODE}
                   autoComplete="off"
                   value={congruence.m}
                   aria-label={`${t('fields.modulusM')} #${index + 1}`}

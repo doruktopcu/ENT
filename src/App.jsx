@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Calculator, Globe, Layers, Maximize2 } from 'lucide-react';
 
 import { AppProvider, useApp } from './context/AppContext';
 import { DEFAULT_TOPIC_ID, TOPICS } from './config/topics';
+import { IS_APP, onHardwareBack } from './utils/platform';
 
 import SearchHeader from './components/SearchHeader';
 import LectureNotes from './components/LectureNotes';
@@ -72,6 +73,26 @@ function MainAppShell() {
   const activeTopic = TOPICS.find((topic) => topic.id === selectedTopicId) ?? TOPICS[0];
   const ActiveSolver = SOLVERS[activeTopic.id] ?? SOLVERS[DEFAULT_TOPIC_ID];
   const ActivePanel = TAB_PANELS[activeTab];
+  const solverRef = useRef(null);
+
+  useEffect(
+    () =>
+      onHardwareBack(() => {
+        if (activeTab === 'solvers') return false;
+        setActiveTab('solvers');
+        return true;
+      }),
+    [activeTab, setActiveTab]
+  );
+
+  // On a phone the solver sits below the full topic list, so a tap there
+  // would otherwise appear to do nothing.
+  const handleSelectTopic = (topicId) => {
+    setSelectedTopicId(topicId);
+    if (IS_APP && window.matchMedia('(max-width: 1023px)').matches) {
+      requestAnimationFrame(() => solverRef.current?.scrollIntoView({ block: 'start' }));
+    }
+  };
 
   const handleSelectTopicFromSearch = (topic) => {
     setSelectedTopicId(topic.id);
@@ -104,6 +125,8 @@ function MainAppShell() {
             <span className="uppercase font-bold">{language}</span>
           </button>
 
+          {/* Native apps are always full screen; there is no second tab to open. */}
+          {!IS_APP && (
           <button
             type="button"
             onClick={openFullLabView}
@@ -113,6 +136,7 @@ function MainAppShell() {
             <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">{t('labFullView')}</span>
           </button>
+          )}
         </div>
       </header>
 
@@ -135,7 +159,7 @@ function MainAppShell() {
                     <li key={topic.id}>
                       <button
                         type="button"
-                        onClick={() => setSelectedTopicId(topic.id)}
+                        onClick={() => handleSelectTopic(topic.id)}
                         aria-current={isActive ? 'true' : undefined}
                         className={`w-full text-left p-3 rounded-xl border text-xs transition-colors flex items-center gap-2 ${
                           isActive
@@ -155,7 +179,7 @@ function MainAppShell() {
               </ul>
             </nav>
 
-            <div className="lg:col-span-8 min-w-0">
+            <div ref={solverRef} className="lg:col-span-8 solver-anchor min-w-0">
               <ActiveSolver />
             </div>
           </div>
@@ -166,7 +190,7 @@ function MainAppShell() {
 
       <footer className="mt-12 pt-6 border-t border-slate-800 text-center text-xs text-slate-500 flex flex-col md:flex-row items-center justify-between gap-2 font-mono">
         <span>{t('footerTagline', { version: APP_VERSION })}</span>
-        <span>EN / TR • Manifest V3</span>
+        <span>{IS_APP ? 'EN / TR' : 'EN / TR • Manifest V3'}</span>
       </footer>
     </div>
   );
