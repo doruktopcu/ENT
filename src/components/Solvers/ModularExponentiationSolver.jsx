@@ -3,6 +3,7 @@ import { ShieldCheck, Zap } from 'lucide-react';
 import { findOrder, modularExponentiation, parseBigInt } from '../../utils/numberTheoryEngine';
 import MathRender from '../MathRender';
 import { useApp } from '../../context/AppContext';
+import { PowersGraph } from './panels/SolverGraphs';
 import { useAutoSaveHistory, useSolverState } from '../../hooks/useSolverState';
 import {
   EngineMessage,
@@ -107,6 +108,8 @@ export default function ModularExponentiationSolver() {
           )}
         </div>
       </div>
+
+      {power.ok && <PowersGraph a={base} m={mod} answer={power.value} />}
     </div>
   );
 }

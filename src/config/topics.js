@@ -8,7 +8,7 @@
  *
  * `book` lists where the topic is developed in Crisman, "Number Theory: In
  * Context and Interactive" (2024 ed.) — shown in the lecture notes so students
- * can read the full treatment. docs/BOOK_SOURCES.md says what was taken from it.
+ * can read the full treatment. Topics the book does not develop leave it out. docs/BOOK_SOURCES.md says what was taken from it.
  */
 export const TOPICS = [
   {
@@ -104,6 +104,8 @@ export const TOPICS = [
       'şifre',
       'secret sharing',
       'gizli paylaşım',
+      'sır paylaşımı',
+      'elgamal',
       'key exchange',
       'anahtar',
     ],
@@ -129,7 +131,7 @@ export const TOPICS = [
   {
     id: 'factoring',
     book: '§12.1, §12.5–12.6, §19.4',
-    keywords: ['factoring', 'çarpanlara', 'pollard', 'rho', 'fermat factor', 'mersenne', 'lucas', 'lehmer', 'fermat number', 'fermat sayısı', 'perfect', 'mükemmel'],
+    keywords: ['factoring', 'çarpanlara', 'pollard', 'rho', 'p-1', 'p − 1', 'smooth', 'fermat factor', 'mersenne', 'lucas', 'lehmer', 'fermat number', 'fermat sayısı', 'perfect', 'mükemmel'],
   },
   {
     id: 'sums_of_squares',
@@ -150,6 +152,26 @@ export const TOPICS = [
     id: 'prime_distribution',
     book: '§6.2, §20–22, §24',
     keywords: ['sieve', 'eratosthenes', 'kalbur', 'prime counting', 'asal sayma', 'pi(x)', 'li(x)', 'prime number theorem', 'asal sayı teoremi', 'twin', 'ikiz', 'race', 'yarış', 'zeta', 'average', 'ortalama'],
+  },
+  {
+    id: 'continued_fractions',
+    keywords: ['continued fraction', 'sürekli kesir', 'convergent', 'yakınsak', 'approximation', 'yaklaşım', 'periodic', 'periyodik', 'square root', 'karekök', 'pi'],
+  },
+  {
+    id: 'decimal_expansions',
+    keywords: ['decimal', 'ondalık', 'repeating', 'devirli', 'period', 'periyot', 'fraction', 'kesir', 'base', 'taban', 'cyclic number'],
+  },
+  {
+    id: 'factorials_binomials',
+    keywords: ['factorial', 'faktöriyel', 'binomial', 'binom', 'kombinasyon', 'combination', 'legendre', 'lucas', 'kummer', 'pascal', 'trailing zeros', 'sondaki sıfır'],
+  },
+  {
+    id: 'coin_problem',
+    keywords: ['coin', 'para', 'frobenius', 'mcnugget', 'chicken', 'stamp', 'pul', 'sylvester', 'change', 'bozuk para'],
+  },
+  {
+    id: 'elliptic_curves',
+    keywords: ['elliptic curve', 'eliptik eğri', 'ecc', 'point addition', 'nokta toplama', 'hasse', 'group law', 'grup', 'finite field', 'sonlu cisim'],
   },
 ];
 

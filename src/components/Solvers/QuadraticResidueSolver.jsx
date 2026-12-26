@@ -10,6 +10,7 @@ import {
 } from '../../utils/numberTheoryEngine';
 import MathRender from '../MathRender';
 import { useApp } from '../../context/AppContext';
+import { ResidueGraph } from './panels/SolverGraphs';
 import { useAutoSaveHistory, useSolverState } from '../../hooks/useSolverState';
 import {
   EngineMessage,
@@ -136,7 +137,7 @@ export default function QuadraticResidueSolver() {
         ? `\\left(\\frac{${a}}{${p}}\\right)_{\\text{Jacobi}} = ${jacobi.value}`
         : null;
   } else if (mode === 'sqrt' && sqrt?.ok) {
-    summary = `x^2 \\equiv ${values.sqrtA} \\pmod{${values.sqrtN}}: \\; ${sqrt.count} \\text{ roots}`;
+    summary = `x^2 \\equiv ${values.sqrtA} \\pmod{${values.sqrtN}}: \\; \\#\\{x\\} = ${sqrt.count}`;
   } else if (mode === 'quadratic' && quadratic?.ok) {
     summary = `${quadraticLatex} \\implies x \\in \\{${quadratic.roots ? quadratic.roots.join(', ') : '\\dots'}\\}`;
   }
@@ -304,6 +305,7 @@ export default function QuadraticResidueSolver() {
             </div>
             <ResidueChips values={residueList.nonResidues} tone="rose" />
           </div>
+          <ResidueGraph list={residueList} a={a} />
         </Panel>
       )}
 

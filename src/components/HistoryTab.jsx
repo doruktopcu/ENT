@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { AlertCircle, ArrowRight, Calculator, Clock, History, Search, Trash2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { searchKey } from '../utils/searchKey';
 import MathRender from './MathRender';
 
 /** Render an input value compactly, including the CRT's array of congruences. */
@@ -16,14 +17,11 @@ export default function HistoryTab() {
   const [query, setQuery] = useState('');
 
   const filteredHistory = useMemo(() => {
-    const needle = query.trim().toLocaleLowerCase();
+    const needle = searchKey(query.trim());
     if (!needle) return history;
 
     return history.filter((item) =>
-      [item.title, item.summaryResult, JSON.stringify(item.inputs)]
-        .join(' ')
-        .toLocaleLowerCase()
-        .includes(needle)
+      searchKey([item.title, item.summaryResult, JSON.stringify(item.inputs)].join(' ')).includes(needle)
     );
   }, [history, query]);
 

@@ -1142,7 +1142,7 @@ export function henselLift(
           from: r,
           kind: 'all',
           to: lifts,
-          latex: `${p} \\mid f'(${r}) \\text{ and } ${p}^{${k}} \\mid f(${r}) \\implies x = ${r} + t \\cdot ${previousModulus},\\; t = 0, \\dots, ${p - 1n}`,
+          latex: `${p} \\mid f'(${r}) ,\\; ${p}^{${k}} \\mid f(${r}) \\implies x = ${r} + t \\cdot ${previousModulus},\\; t = 0, \\dots, ${p - 1n}`,
         });
       } else {
         steps.push({
@@ -1150,7 +1150,7 @@ export function henselLift(
           from: r,
           kind: 'none',
           to: [],
-          latex: `${p} \\mid f'(${r}) \\text{ but } ${p}^{${k}} \\nmid f(${r}) \\implies \\text{no lift}`,
+          latex: `${p} \\mid f'(${r}) ,\\; ${p}^{${k}} \\nmid f(${r}) \\implies \\varnothing`,
         });
       }
 

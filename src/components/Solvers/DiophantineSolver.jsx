@@ -3,6 +3,7 @@ import { CheckCircle, Table } from 'lucide-react';
 import { parseBigInt, solveDiophantine } from '../../utils/numberTheoryEngine';
 import MathRender from '../MathRender';
 import { useApp } from '../../context/AppContext';
+import { DiophantineGraph } from './panels/SolverGraphs';
 import { useAutoSaveHistory, useSolverState } from '../../hooks/useSolverState';
 import LatticePointsPanel from './panels/LatticePointsPanel';
 import {
@@ -128,6 +129,8 @@ export default function DiophantineSolver() {
             </div>
           </div>
 
+          <DiophantineGraph a={parsed.a} b={parsed.b} c={parsed.c} result={result} />
+
           <div className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-3">
             <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
               {t('solvers.stepByStep')}
@@ -201,6 +204,9 @@ export default function DiophantineSolver() {
           tone={result.hasSolution ? 'info' : 'error'}
           title={result.hasSolution ? t('solvers.solutionExists') : t('solvers.noSolution')}
         />
+      )}
+      {result.code === 'gcdDoesNotDivideC' && (
+        <DiophantineGraph a={parsed.a} b={parsed.b} c={parsed.c} result={result} />
       )}
       <LatticePointsPanel a={a} b={b} c={c} />
     </div>

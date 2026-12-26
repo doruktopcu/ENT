@@ -8,6 +8,7 @@ import {
   sumsOfSquares,
 } from '../../utils/bookEngineTier2';
 import { useApp } from '../../context/AppContext';
+import { CircleGraph } from './panels/SolverGraphs';
 import { useAutoSaveHistory, useSolverState } from '../../hooks/useSolverState';
 import {
   EngineMessage,
@@ -123,6 +124,7 @@ export default function SumsOfSquaresSolver() {
               </tbody>
             </ScrollableTable>
             <MathBox math={`r_2(${two.n}) = ${two.r2}`} />
+            <CircleGraph two={two} />
             {two.representations && two.representations.length > 0 && (
               <div className="space-y-1.5">
                 <div className="text-xs font-semibold text-slate-300">{t('solvers.squares.representations')}</div>

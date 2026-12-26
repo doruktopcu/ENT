@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Calculator, History, Search, Settings, Sparkles, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { searchKey } from '../utils/searchKey';
 
 const TABS = [
   { id: 'solvers', labelKey: 'tabs.solvers', Icon: Calculator },
@@ -35,7 +36,7 @@ export default function SearchHeader({ topics, onSelectTopic }) {
   }, [isOpen]);
 
   const filteredTopics = useMemo(() => {
-    const needle = query.trim().toLocaleLowerCase();
+    const needle = searchKey(query.trim());
     if (!needle) return [];
 
     return topics.filter((topic) => {
@@ -44,10 +45,9 @@ export default function SearchHeader({ topics, onSelectTopic }) {
         t(`topics.${topic.id}.description`),
         ...topic.keywords,
       ]
-        .join(' ')
-        .toLocaleLowerCase();
+        .join(' ');
 
-      return haystack.includes(needle);
+      return searchKey(haystack).includes(needle);
     });
   }, [query, topics, t]);
 

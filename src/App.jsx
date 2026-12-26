@@ -29,8 +29,13 @@ import PellCurvesSolver from './components/Solvers/PellCurvesSolver';
 import FactoringSolver from './components/Solvers/FactoringSolver';
 import ArithmeticFunctionsSolver from './components/Solvers/ArithmeticFunctionsSolver';
 import PrimeDistributionSolver from './components/Solvers/PrimeDistributionSolver';
+import ContinuedFractionsSolver from './components/Solvers/ContinuedFractionsSolver';
+import EllipticCurvesSolver from './components/Solvers/EllipticCurvesSolver';
+import FactorialsSolver from './components/Solvers/FactorialsSolver';
+import DecimalExpansionsSolver from './components/Solvers/DecimalExpansionsSolver';
+import CoinProblemSolver from './components/Solvers/CoinProblemSolver';
 
-const APP_VERSION = '1.1.1';
+const APP_VERSION = '1.2.0';
 
 /** A lookup table beats a dozen chained `&&` expressions in the render tree. */
 const SOLVERS = {
@@ -51,6 +56,11 @@ const SOLVERS = {
   pell_curves: PellCurvesSolver,
   arithmetic_functions: ArithmeticFunctionsSolver,
   prime_distribution: PrimeDistributionSolver,
+  continued_fractions: ContinuedFractionsSolver,
+  decimal_expansions: DecimalExpansionsSolver,
+  factorials_binomials: FactorialsSolver,
+  coin_problem: CoinProblemSolver,
+  elliptic_curves: EllipticCurvesSolver,
 };
 
 const TAB_PANELS = {

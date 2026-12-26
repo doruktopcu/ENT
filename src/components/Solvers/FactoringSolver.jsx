@@ -1,8 +1,10 @@
 import React, { useMemo } from 'react';
-import { Award, Dices, Search, Sparkles } from 'lucide-react';
+import { Award, Dices, Hammer, Search, Sparkles } from 'lucide-react';
 import { parseBigInt } from '../../utils/numberTheoryEngine';
 import { fermatFactor, fermatNumber, lucasLehmer, pollardRho } from '../../utils/bookEngineTier2';
+import { pollardPMinusOne } from '../../utils/extraEngine';
 import { useApp } from '../../context/AppContext';
+import { RhoGraph } from './panels/SolverGraphs';
 import { useAutoSaveHistory, useSolverState } from '../../hooks/useSolverState';
 import {
   EngineMessage,
@@ -20,6 +22,7 @@ import {
 const MODES = [
   { id: 'fermat', labelKey: 'solvers.factoring.modeFermat' },
   { id: 'rho', labelKey: 'solvers.factoring.modeRho' },
+  { id: 'pMinusOne', labelKey: 'solvers.factoring.modePMinusOne' },
   { id: 'fermatNumbers', labelKey: 'solvers.factoring.modeFermatNumbers' },
   { id: 'mersenne', labelKey: 'solvers.factoring.modeMersenne' },
 ];
@@ -33,6 +36,9 @@ export default function FactoringSolver() {
     rhoN: '9991',
     seed: '2',
     c: '1',
+    pmN: '540143',
+    pmBound: '10',
+    pmBase: '2',
     k: '5',
     p: '13',
   });
@@ -43,12 +49,17 @@ export default function FactoringSolver() {
     () => (mode === 'rho' ? pollardRho(values.rhoN, { seed: values.seed, c: values.c }) : null),
     [mode, values.rhoN, values.seed, values.c]
   );
+  const pMinus = useMemo(
+    () => (mode === 'pMinusOne' ? pollardPMinusOne(values.pmN, values.pmBound, values.pmBase) : null),
+    [mode, values.pmN, values.pmBound, values.pmBase]
+  );
   const fNumber = useMemo(() => (mode === 'fermatNumbers' ? fermatNumber(values.k) : null), [mode, values.k]);
   const mersenne = useMemo(() => (mode === 'mersenne' ? lucasLehmer(values.p) : null), [mode, values.p]);
 
   let summary = null;
   if (fermat?.ok && fermat.found) summary = `${values.n} = ${fermat.a} \\cdot ${fermat.b}`;
   if (rho?.ok && rho.found) summary = `${values.rhoN} = ${rho.factor} \\cdot ${rho.cofactor}`;
+  if (pMinus?.ok && pMinus.found) summary = pMinus.latex;
   if (fNumber?.ok) summary = `F_{${fNumber.k}} ${fNumber.isPrime ? '\\in' : '\\notin'} \\mathbb{P}`;
   if (mersenne?.ok) summary = `2^{${mersenne.p}} - 1 ${mersenne.isPrime ? '\\in' : '\\notin'} \\mathbb{P}`;
   useAutoSaveHistory('factoring', values, summary);
@@ -66,7 +77,7 @@ export default function FactoringSolver() {
   return (
     <div className="space-y-6">
       <div className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-4">
-        <SolverHeader titleKey="topics.factoring.title" badge="s² − t² · ρ · Fₖ · Mₚ" />
+        <SolverHeader titleKey="topics.factoring.title" badge="s² − t² · ρ · p − 1 · Fₖ · Mₚ" />
         <ModeTabs modes={MODES} value={mode} onChange={(next) => setValue('mode', next)} label={t('solvers.modeLabel')} />
         <p className="text-xs text-slate-400 leading-relaxed">{t(`solvers.factoring.explain.${mode}`)}</p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -75,6 +86,11 @@ export default function FactoringSolver() {
             field('rhoN', 'fields.integerN', rho && !rho.ok),
             field('seed', 'fields.seed'),
             field('c', 'fields.polynomialShift'),
+          ]}
+          {mode === 'pMinusOne' && [
+            field('pmN', 'fields.integerN', pMinus && !pMinus.ok),
+            field('pmBound', 'fields.smoothBound'),
+            field('pmBase', 'fields.baseA'),
           ]}
           {mode === 'fermatNumbers' && field('k', 'fields.indexK', fNumber && !fNumber.ok)}
           {mode === 'mersenne' && field('p', 'fields.exponentP', mersenne && !mersenne.ok)}
@@ -149,6 +165,47 @@ export default function FactoringSolver() {
               </tbody>
             </ScrollableTable>
             {rho.found && <MathBox math={rho.latex} />}
+            {rho.found && <RhoGraph seed={values.seed} c={values.c} factor={rho.factor} />}
+          </Panel>
+        ))}
+
+      {pMinus &&
+        (!pMinus.ok ? (
+          <EngineMessage code={pMinus.code} vars={pMinus.vars} title={t('solvers.invalidInputTitle')} />
+        ) : (
+          <Panel tone={pMinus.found ? 'emerald' : 'rose'}>
+            <PanelHeading Icon={Hammer} tone={pMinus.found ? 'emerald' : 'rose'}>
+              {pMinus.found
+                ? t(pMinus.lucky ? 'solvers.factoring.pMinusLucky' : 'solvers.factoring.pMinusFound', { j: pMinus.j })
+                : t(pMinus.collapsed ? 'solvers.factoring.pMinusCollapsed' : 'solvers.factoring.pMinusNone', { j: pMinus.j })}
+            </PanelHeading>
+            {pMinus.found && <MathBox math={pMinus.latex} />}
+            {pMinus.smooth && !pMinus.lucky && (
+              <>
+                <p className="text-xs text-slate-400 leading-relaxed">{t('solvers.factoring.pMinusWhy', { p: pMinus.factor })}</p>
+                <MathBox math={`${pMinus.factor} - 1 = ${pMinus.smooth.factorString}`} />
+              </>
+            )}
+            {pMinus.rows.length > 0 && (
+              <ScrollableTable maxHeightClass="max-h-56 overflow-y-auto">
+                <thead className="bg-slate-900 text-amber-400 sticky top-0">
+                  <tr>
+                    <th scope="col" className="p-2">j</th>
+                    <th scope="col" className="p-2">a^(j!) mod n</th>
+                    <th scope="col" className="p-2">gcd(a^(j!) − 1, n)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60">
+                  {pMinus.rows.map((row) => (
+                    <tr key={row.j.toString()}>
+                      <td className="p-2 text-slate-400">{row.j.toString()}</td>
+                      <td className="p-2 text-slate-300">{row.value.toString()}</td>
+                      <td className={`p-2 ${row.d === 1n ? 'text-slate-500' : 'text-emerald-400 font-bold'}`}>{row.d.toString()}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </ScrollableTable>
+            )}
           </Panel>
         ))}
 

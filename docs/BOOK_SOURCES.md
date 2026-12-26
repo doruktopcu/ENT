@@ -166,6 +166,13 @@ the book's presentation.
 | --- | --- | --- | --- |
 | Theory guide entry `riemann` | §24.2, §25.3, Theorem 25.2.4, Fact 25.7.1 | ζ(s) as a series and Euler product; the Riemann hypothesis (non-trivial zeros on Re s = 1/2); its equivalence with the bound on π(x) − Li(x); the role of zeros in the explicit formula | Statement only, in our words. Nothing about ζ's zeros is computed: that needs complex analysis beyond an exact, offline arithmetic engine. The constant 1/8π and the range x ≥ 2657 are Schoenfeld's (1976) form of the bound |
 
+## Later additions not based on the book (`src/utils/extraEngine.js`)
+
+Continued fractions, repeating expansions, Legendre's factorial formula, Lucas's and Kummer's
+theorems, the coin problem (round-robin algorithm of Böcker & Lipták, 2007), elliptic curves mod p,
+ElGamal and Pollard's p − 1 are standard results written without consulting the book. Those topics
+have no `book` field. All graphs are our own drawings.
+
 ## Not taken
 
 The book's Sage code, interact cells, figures and exercises are not reproduced.

@@ -90,9 +90,9 @@ test('Turkish-only mathematical vocabulary never appears in the English tree', (
 });
 
 test('the Turkish tree is actually translated, not copied from English', () => {
-  // Strings that are pure notation carry no prose to translate. Listing them
+  // Strings that are pure notation or a name carry no prose to translate. Listing them
   // explicitly keeps the check strict: anything else identical is a real gap.
-  const INTENTIONALLY_IDENTICAL = new Set(['solvers.sigmaFormulaNote']);
+  const INTENTIONALLY_IDENTICAL = new Set(['solvers.sigmaFormulaNote', 'solvers.factoring.modePMinusOne']);
 
   const isLatex = (value) => value.includes('\\');
 

@@ -9,6 +9,7 @@ import {
   solvePowerCongruence,
 } from '../../utils/numberTheoryEngine';
 import { useApp } from '../../context/AppContext';
+import { PowersGraph } from './panels/SolverGraphs';
 import { useAutoSaveHistory, useSolverState } from '../../hooks/useSolverState';
 import {
   EngineMessage,
@@ -78,7 +79,7 @@ export default function PrimitiveRootSolver() {
   if (mode === 'roots' && roots.ok) {
     summary = roots.exists
       ? `g_{\\min}(${n}) = ${roots.smallest}, \\quad \\#\\{g\\} = \\varphi(\\varphi(${n})) = ${roots.count}`
-      : `${n}: \\; U_{${n}} \\text{ not cyclic}`;
+      : `\\nexists\\, g : \\langle g \\rangle = U_{${n}}`;
   } else if (mode !== 'roots' && solved?.ok) {
     summary = `${equationLatex} \\implies ${solved.hasSolution ? solved.solutionString : 'x \\in \\varnothing'}`;
   }
@@ -252,6 +253,7 @@ export default function PrimitiveRootSolver() {
                   ? t('solvers.isPrimitiveRoot', { m: n })
                   : t('solvers.primitive.notRoot', { a: candidate.a, n })}
               </p>
+              <PowersGraph a={a} m={n} asRoot />
             </>
           ) : (
             <EngineMessage code={candidate.code} vars={candidate.vars} />

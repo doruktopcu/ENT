@@ -29,16 +29,23 @@ All arithmetic is arbitrary-precision. Each solver shows its derivation, not jus
 | **Modular exponentiation** | `aᵉ mod m` by square-and-multiply, the order `ordₘ(a)`, and a primitive-root test |
 | **Quadratic residues & congruences** | The Legendre symbol via Euler's criterion, the Jacobi symbol, the residue list mod p, every square root of `a` mod `n`, and `ax² + bx + c ≡ 0` by completing the square |
 | **Primitive roots & discrete logs** | Existence (`n = 2, 4, pᵏ, 2pᵏ`), the test lemma, every primitive root, a table of indices, and `xᵏ ≡ a` / `bˣ ≡ a` via indices |
-| **Cryptography** | Caesar and affine ciphers, the exponent cipher, Diffie–Hellman key exchange, RSA, and two-of-three CRT secret sharing, using the textbook's A = 1 … Z = 26 block encoding |
+| **Cryptography** | Caesar and affine ciphers, the exponent cipher, Diffie–Hellman key exchange, ElGamal, RSA, and two-of-three CRT secret sharing, using the textbook's A = 1 … Z = 26 block encoding |
 | **Primality tests** | Wilson's theorem, the Fermat test, Miller's test step by step, strong pseudoprimes with a liar count, and Korselt's criterion for Carmichael numbers |
-| **Factoring & special primes** | Fermat factoring, Pollard rho with its rounds, Fermat numbers with Euler-form factors, Lucas–Lehmer for Mersenne primes and the perfect numbers they give |
+| **Factoring & special primes** | Fermat factoring, Pollard rho with its rounds, Pollard p − 1, Fermat numbers with Euler-form factors, Lucas–Lehmer for Mersenne primes and the perfect numbers they give |
 | **Sums of squares** | Which n are a² + b² (with r₂(n) and the Gaussian factorisation of primes), three- and four-square representations, and every Pythagorean triple up to a bound |
 | **Pell's equation & curves** | x² − dy² = 1 from the continued fraction of √d plus composition, the negative Pell equation, and integer points on y² = x³ + k |
 | **Arithmetic functions** | σₖ, φ, μ, λ, Λ, ω, Ω, abundancy, perfect / abundant / amicable numbers, aliquot sequences, Thabit's rule, Dirichlet products and Möbius inversion |
 | **Distribution of primes** | Sieve of Eratosthenes, π(x) against Li(x) and x/ln x (charted), prime races mod 4 and mod 3, twin primes, average orders of τ, σ, φ, and ζ(s) |
+| **Continued fractions** | Terms and convergents of p/q, decimals and √d, with the distance of each convergent |
+| **Repeating decimals** | Digits, preperiod and period of a/b in bases 2–36, and repeating decimals back to fractions |
+| **Factorials & binomials** | The power of p in n! (Legendre), trailing zeros, C(n, k) mod p (Lucas) and Kummer's carries |
+| **The coin problem** | The Frobenius number of any set of coins, every gap, and how to pay a given amount |
+| **Elliptic curves mod p** | All points with the Hasse bound, P + Q step by step, multiples kP and the order of P |
 
-The last eight solvers, and the extensions to the other solvers, follow
-Crisman's *Number Theory: In Context and Interactive*. See [Reference textbook](#reference-textbook).
+Many solvers also draw a graph of the numbers you enter.
+
+The solvers from primitive roots to the distribution of primes, and extensions to the earlier
+ones, follow Crisman's *Number Theory: In Context and Interactive*. See [Reference textbook](#reference-textbook).
 
 ### Beyond the solvers
 
@@ -115,6 +122,8 @@ tests cover clamping, enum validation and recovery from junk in storage.
 src/
   utils/numberTheoryEngine.js   Core mathematics. Returns error codes, never prose.
   utils/bookEngineTier2.js      Textbook chapters 3, 6, 8, 12–15, 18–24 (same contract).
+  utils/extraEngine.js          Continued fractions, elliptic curves, coins, … (same contract).
+  utils/graphGeometry.js        Geometry behind the graphs, free of React.
   i18n/translations.js          English + Turkish. The single source of UI text.
   config/topics.js              Topic registry and search keywords.
   config/settings.js            Preference defaults, bounds and validation.

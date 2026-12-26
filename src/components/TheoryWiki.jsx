@@ -2,9 +2,11 @@ import React, { useMemo, useState } from 'react';
 import { BookOpen, ExternalLink, Search } from 'lucide-react';
 import MathRender from './MathRender';
 import { useApp } from '../context/AppContext';
+import { searchKey } from '../utils/searchKey';
 
 /**
  * Wiki entries hold only language-neutral data (id, category, LaTeX, source).
+ * A formula that contains words is an { en, tr } pair.
  * Titles, summaries and details live in the translation tree, so the guide is
  * localised rather than being hard-coded English as it was before.
  */
@@ -24,7 +26,7 @@ const WIKI_ENTRIES = [
   {
     id: 'diophantine',
     category: 'equations',
-    latex: 'ax + by = c \\text{ solvable} \\iff \\gcd(a,b) \\mid c',
+    latex: '\\exists\\, x, y \\in \\mathbb{Z} : ax + by = c \\iff \\gcd(a,b) \\mid c',
     sourceUrl: 'https://mathworld.wolfram.com/DiophantineEquation.html',
   },
   {
@@ -42,7 +44,10 @@ const WIKI_ENTRIES = [
   {
     id: 'fermat_theorem',
     category: 'theorems',
-    latex: 'a^{p-1} \\equiv 1 \\pmod{p} \\quad (p \\text{ prime}, \\; p \\nmid a)',
+    latex: {
+      en: 'a^{p-1} \\equiv 1 \\pmod{p} \\quad (p \\text{ prime}, \\; p \\nmid a)',
+      tr: 'a^{p-1} \\equiv 1 \\pmod{p} \\quad (p \\text{ asal}, \\; p \\nmid a)',
+    },
     sourceUrl: 'https://mathworld.wolfram.com/FermatsLittleTheorem.html',
   },
   {
@@ -61,13 +66,19 @@ const WIKI_ENTRIES = [
   {
     id: 'primitive_root',
     category: 'residues',
-    latex: '\\operatorname{ord}_m(a) \\mid \\varphi(m), \\quad a \\text{ primitive} \\iff \\operatorname{ord}_m(a) = \\varphi(m)',
+    latex: {
+      en: '\\operatorname{ord}_m(a) \\mid \\varphi(m), \\quad a \\text{ primitive} \\iff \\operatorname{ord}_m(a) = \\varphi(m)',
+      tr: '\\operatorname{ord}_m(a) \\mid \\varphi(m), \\quad a \\text{ ilkel kök} \\iff \\operatorname{ord}_m(a) = \\varphi(m)',
+    },
     sourceUrl: 'https://en.wikipedia.org/wiki/Primitive_root_modulo_n',
   },
   {
     id: 'wilson_theorem',
     category: 'theorems',
-    latex: '(n-1)! \\equiv -1 \\pmod{n} \\iff n \\text{ is prime}',
+    latex: {
+      en: '(n-1)! \\equiv -1 \\pmod{n} \\iff n \\text{ is prime}',
+      tr: '(n-1)! \\equiv -1 \\pmod{n} \\iff n \\text{ asal}',
+    },
     sourceUrl: 'https://mathworld.wolfram.com/WilsonsTheorem.html',
   },
   {
@@ -96,12 +107,12 @@ const WIKI_ENTRIES = [
 const CATEGORIES = ['all', 'divisibility', 'modular', 'equations', 'functions', 'theorems', 'residues'];
 
 export default function TheoryWiki() {
-  const { t } = useApp();
+  const { language, t } = useApp();
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
 
   const filteredEntries = useMemo(() => {
-    const needle = query.trim().toLocaleLowerCase();
+    const needle = searchKey(query.trim());
 
     return WIKI_ENTRIES.filter((entry) => {
       if (activeCategory !== 'all' && entry.category !== activeCategory) return false;
@@ -114,10 +125,9 @@ export default function TheoryWiki() {
         t(`wiki.entries.${entry.id}.details`),
         t(`wiki.categories.${entry.category}`),
       ]
-        .join(' ')
-        .toLocaleLowerCase();
+        .join(' ');
 
-      return haystack.includes(needle);
+      return searchKey(haystack).includes(needle);
     });
   }, [activeCategory, query, t]);
 
@@ -201,7 +211,7 @@ export default function TheoryWiki() {
               </p>
 
               <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-center overflow-x-auto">
-                <MathRender math={entry.latex} block />
+                <MathRender math={entry.latex[language] ?? entry.latex} block />
               </div>
 
               <p className="text-xs text-slate-400 italic bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/60 leading-relaxed">

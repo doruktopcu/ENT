@@ -3,6 +3,7 @@ import { Grid3x3, Hash, PieChart, ShieldCheck, Sigma } from 'lucide-react';
 import { divisorsOf, primeFactorization } from '../../utils/numberTheoryEngine';
 import MathRender from '../MathRender';
 import { useApp } from '../../context/AppContext';
+import { DivisorGraph } from './panels/SolverGraphs';
 import { useAutoSaveHistory, useSolverState } from '../../hooks/useSolverState';
 import {
   EngineMessage,
@@ -119,6 +120,8 @@ export default function PrimeFactorizationSolver() {
                 : t('solvers.mobiusSquarefree', { value: result.mobius })}
             </p>
           </div>
+
+          <DivisorGraph factors={result.factors} />
 
           {divisors.ok && (
             <div className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-3">

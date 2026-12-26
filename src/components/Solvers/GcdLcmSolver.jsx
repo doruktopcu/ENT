@@ -3,6 +3,7 @@ import { FileText } from 'lucide-react';
 import { extGCD, lcm, parseBigInt } from '../../utils/numberTheoryEngine';
 import MathRender from '../MathRender';
 import { useApp } from '../../context/AppContext';
+import { EuclidGraph } from './panels/SolverGraphs';
 import { useAutoSaveHistory, useSolverState } from '../../hooks/useSolverState';
 import {
   EngineMessage,
@@ -102,6 +103,8 @@ export default function GcdLcmSolver() {
               </div>
             </div>
           </div>
+
+          <EuclidGraph a={a} b={b} />
 
           {result.ext.steps.length > 0 && (
             <div className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-3">

@@ -50,6 +50,67 @@ export const translations = {
       readOnline: 'Read online',
     },
 
+    graphs: {
+      tooLarge: 'These numbers are too large to draw clearly.',
+      lineTitle: 'The line and its integer solutions',
+      lineCaption: 'Each dot is an integer solution. From one dot to the next, x changes by {dx} and y by {dy}.',
+      lineMissTitle: 'The line misses every grid point',
+      lineMissCaption:
+        'The dots are the points with integer coordinates. The line may come close to some of them, but it never passes exactly through one.',
+      pellTitle: 'The hyperbola x² − {d}y² = 1',
+      pellCaption:
+        'Marked: the trivial solutions (±1, 0) and the fundamental ones (±{x}, ±{y}). Every other solution lies further out.',
+      mordellTitle: 'The curve {equation}',
+      mordellCaption:
+        'Points come in pairs (x, y) and (x, −y), because the curve is symmetric about the x-axis. In view: {shown} of the {total} points found.',
+      mordellEmpty: 'The search found no integer points, so only the curve is drawn.',
+      circleTitle: 'Grid points on the circle x² + y² = {n}',
+      circleCaption: 'Points with integer coordinates on the circle: {count}. Signs and order both count, so this is r₂({n}).',
+      circleEmpty: 'The circle passes through no point with integer coordinates.',
+      powersTitle: 'Powers of {a} modulo {m}',
+      powersCaption: 'Start at 1 and multiply by {a} along each arrow. The path is back at 1 after {order} step(s).',
+      powersTail:
+        '{a} and {m} have a common factor, so the powers never come back to 1. They end in a loop of length {cycle}.',
+      powersResult: 'The ringed number, {value}, is the answer above.',
+      powersPrimitive: 'The path visits all {phi} units, so {a} is a primitive root.',
+      powersNotPrimitive: 'The path visits only {order} of the {phi} units, so {a} is not a primitive root.',
+      powersTailNoRoot: 'Only units can be primitive roots, so {a} is not one.',
+      residueTitle: 'Squares modulo {p}',
+      residueSame:
+        'Filled: residues. Hollow: non-residues. Since {p} ≡ 1 (mod 4), a and −a are always of the same kind, so the left and right halves match.',
+      residueOpposite:
+        'Filled: residues. Hollow: non-residues. Since {p} ≡ 3 (mod 4), a and −a are always of opposite kinds, so the left and right halves are exact opposites.',
+      residueRing: 'The ringed number is a ≡ {a}.',
+      rhoTitle: 'The ρ shape, modulo {p}',
+      rhoCaption:
+        'Read modulo the factor {p}, the sequence has a tail of {tail} and then a loop of {cycle}. Two terms that meet on the loop differ by a multiple of {p}, and the gcd picks that up.',
+      euclidTitle: "Euclid's algorithm as a rectangle",
+      euclidCaption:
+        'Cut the largest possible squares from a rectangle of {a} × {b}, then repeat on what is left. Each colour is one division step, and the last squares have side {g}, the gcd.',
+      euclidHidden: 'The smallest squares are too small to show here.',
+      divisorTitle: 'How the divisors fit together',
+      divisorCaption: 'Following a line multiplies by one prime:',
+      divisorPrimes: 'The divisors are drawn only for numbers with at most three different primes.',
+      cfTitle: 'The terms as squares in a rectangle',
+      cfCaption:
+        'Cut the largest possible squares from a rectangle of {a} × {b}, then repeat on what is left. The number of squares of each size, from largest to smallest, gives the terms of the continued fraction (a leading 0 has no squares).',
+      curveModTitle: 'The points of the curve modulo {p}',
+      curveModCaption:
+        'Each dot is a point (x, y) with 0 ≤ x, y < {p}. The dashed line is y = {p}/2: P and −P mirror each other in it. The point at infinity 𝒪 cannot be drawn.',
+      pascalTitle: 'Pascal’s triangle modulo {p}',
+      pascalCaption:
+        'The first {rows} rows. Coloured cells are the binomial coefficients that {p} does not divide; grey cells are multiples of {p}. Lucas’s theorem is why the pattern repeats inside itself.',
+      pascalRing: 'The ringed cell is C({n}, {k}).',
+      pascalPrimes: 'Pascal’s triangle is drawn only for primes up to 31.',
+      remainderTitle: 'The remainders of the long division by {b}',
+      remainderCaption:
+        'Start at the ringed remainder. Each arrow multiplies by {base} and reduces modulo {b}, which gives one more digit.',
+      remainderEnds: 'The path reaches 0, so the expansion ends.',
+      remainderLoops: 'The path ends in a loop of length {period}, and the digits repeat with it.',
+      coinTitle: 'Which amounts can be paid',
+      coinCaption:
+        'Each row has {m} amounts, the value of the smallest coin. Once an amount can be paid, so can everything below it in the same column. {f} is the last one that cannot.',
+    },
     solvers: {
       compute: 'Compute',
       saveToHistory: 'Save to history',
@@ -212,6 +273,8 @@ export const translations = {
             'Publish n = pq and e; keep d ≡ e⁻¹ (mod φ(n)) private. Anyone can compute xᵉ, but undoing it needs φ(n) — and so, as far as anyone knows, the factors of n.',
           sharing:
             'Split a secret K among three people so that any two of them — but no single one — can rebuild it with the Chinese Remainder Theorem.',
+          elgamal:
+            'ElGamal turns Diffie–Hellman into encryption. The receiver publishes h = gˣ and keeps x secret. The sender picks a random k and sends (gᵏ, m·hᵏ); only someone who knows x can remove the factor hᵏ.',
         },
         keys: 'Keys',
         inverseNote: '{a}⁻¹ ≡ {inverse} (mod {n}) undoes the multiplication.',
@@ -224,6 +287,10 @@ export const translations = {
         sharingHeading: 'Keys and reconstruction',
         person: 'Person',
         reconstruct: 'Any two keys rebuild K₀ by the CRT, and K = K₀ mod p:',
+        modeElgamal: 'ElGamal',
+        elgamalHeading: 'ElGamal encryption and decryption',
+        elgamalWarning:
+          'Use a new k for every message: with the same k, the ratio of two ciphertexts reveals the ratio of the messages.',
       },
       crt: {
         reductionsHeading: 'Rows with coefficients, solved first',
@@ -307,6 +374,8 @@ export const translations = {
             'Fermat conjectured that every Fₖ = 2^(2ᵏ) + 1 is prime. Only F₀ … F₄ are known to be; Euler found 641 | F₅.',
           mersenne:
             'Mₚ = 2ᵖ − 1 can only be prime when p is. The Lucas–Lehmer test decides it with p − 2 squarings, and each Mersenne prime gives an even perfect number.',
+          pMinusOne:
+            'Raise a to the powers 2, 3, 4, … in turn, so the exponent becomes j!. As soon as p − 1 divides j! for a prime factor p, Fermat’s little theorem makes p show up in gcd(a^(j!) − 1, n). Fast when p − 1 has only small prime factors.',
         },
         fermatFound: 'Found after {tries} value(s) of s',
         fermatGaveUp: 'No factor after {tries} values of s',
@@ -325,6 +394,13 @@ export const translations = {
         compositeExponent:
           '{p} is composite, and 2ᵃ − 1 divides 2^(ab) − 1; here {divisor} is a factor.',
         perfect: 'Perfect number 2^({p} − 1)·(2^{p} − 1) = {value}',
+        modePMinusOne: 'Pollard p − 1',
+        pMinusFound: 'Factor found at j = {j}',
+        pMinusLucky: 'The base a already shares a factor with n',
+        pMinusNone: 'No factor up to j = {j}. Try a larger bound.',
+        pMinusCollapsed:
+          'At j = {j} all factors appeared at once, so they cannot be told apart. Try another base.',
+        pMinusWhy: 'It worked because {p} − 1 is a product of small primes:',
       },
       arith: {
         modeProfile: 'Profile of n',
@@ -415,6 +491,101 @@ export const translations = {
         powers: 'Powers',
         units: 'Units (highlighted): {units}. Orders: {orders}.',
       },
+      cf: {
+        modeFraction: 'Fraction p/q',
+        modeDecimal: 'Decimal number',
+        modeSqrt: 'Square root √d',
+        explain: {
+          fraction:
+            'A continued fraction writes a number as a₀ + 1/(a₁ + 1/(a₂ + …)). For p/q the terms are the quotients of Euclid’s algorithm, so the list always ends.',
+          decimal:
+            'Enter a decimal such as 3.14159265 to find the simple fractions closest to it. The number is taken exactly as typed.',
+          sqrt:
+            'When d is not a perfect square, the terms of √d never end but repeat from a₁ on. The last term of the period is always 2a₀.',
+        },
+        finiteHeading: 'Continued fraction with {count} term(s)',
+        periodHeading: '√{d} repeats with period {length}',
+        convergentsExplain:
+          'Cutting the list off early gives the convergents. Each one is closer to the number than any fraction with a smaller denominator (the whole-number start a₀ can be an exception), and they fall alternately below and above it.',
+        convergent: 'Convergent',
+        error: 'Distance',
+        truncated: 'The list is long, so only the first terms are shown.',
+      },
+      ec: {
+        modePoints: 'All points',
+        modeAdd: 'Add P + Q',
+        modeMultiply: 'Multiply kP',
+        explain: {
+          points:
+            'List every solution of y² ≡ x³ + ax + b (mod p), together with the point at infinity 𝒪. These points form a group.',
+          add:
+            'The line through P and Q meets the curve in a third point; reflecting it gives P + Q. When P = Q, use the tangent at P.',
+          multiply:
+            'kP means P added to itself k times. Doubling makes this fast even for huge k, but recovering k from P and kP is hard. Elliptic-curve cryptography relies on that gap.',
+        },
+        countHeading: '{count} points, counting 𝒪',
+        hasseNote:
+          'Hasse’s theorem: the number of points differs from p + 1 by at most 2√p, so here it must lie between {low} and {high}.',
+        sumHeading: 'The sum of the two points',
+        multipleHeading: 'The multiple kP',
+        pointOrder: 'Order of P',
+        orderUnknown: 'not found (p is too large)',
+        multiplesTruncated: 'Showing the first {shown} multiples.',
+      },
+      fact: {
+        modeFactorial: 'Prime power in n!',
+        modeBinomial: 'Binomial C(n, k) mod p',
+        explain: {
+          factorial:
+            'Find how many times the prime p divides n!, without computing n!. Count the multiples of p, then of p², p³, …',
+          binomial:
+            'Write n and k in base p. Lucas’s theorem says C(n, k) is congruent to the product of the binomials of matching digits.',
+        },
+        exponentHeading: 'The exponent of {p} in {n}! is {e}',
+        digitSumNote:
+          'A shortcut: the digits of n in base {p} add up to {sum}, and that alone gives the same answer.',
+        trailingZeros: 'Zeros at the end of {n}!',
+        binomialHeading: 'Digit by digit in base {p}',
+        carry: 'Carry',
+        kummerSome:
+          'Kummer’s theorem: adding k and n − k in base {p} carries {count} time(s), so {p} divides C(n, k) exactly {count} time(s).',
+        kummerNone:
+          'Kummer’s theorem: adding k and n − k in base {p} never carries, so {p} does not divide C(n, k).',
+      },
+      expansion: {
+        modeExpand: 'Fraction → digits',
+        modeFraction: 'Repeating → fraction',
+        explain: {
+          expand:
+            'Long division by b has only b possible remainders, so one must come back, and from there the digits repeat. Any base from 2 to 36 works.',
+          fraction:
+            'Type the repeating digits in brackets: 0.1(6) means 0.1666… Leave the brackets out if the number ends.',
+        },
+        terminates: 'The expansion ends after {count} digit(s)',
+        repeats: 'The digits repeat with period {period}',
+        preperiod: 'Digits before the period',
+        period: 'Period length',
+        digit: 'Digit',
+        orderNote:
+          'Remove from b every prime it shares with {base}; {core} is left. The period is the order of {base} modulo {core}.',
+        fullPeriod:
+          'The period is {max}, the longest possible for the prime {b}, so {base} is a primitive root modulo {b}.',
+        shortPeriod: 'The period divides {max} but is smaller, so {base} is not a primitive root modulo {b}.',
+        fractionHeading: 'As a fraction in lowest terms',
+        negativeNote: 'The steps below work with the number without its minus sign.',
+      },
+      coins: {
+        explain:
+          'With an unlimited supply of each coin, which amounts can be paid exactly? If the coins have no common factor, only finitely many amounts are impossible, and the largest of them is the Frobenius number g.',
+        largest: '{f} is the largest amount that cannot be paid',
+        everyAmount: 'There is a coin of value 1, so every amount can be paid',
+        gapCount: 'Amounts that cannot be paid',
+        gapHeading: 'The impossible amounts',
+        noFormula:
+          'For three or more coins there is no simple formula. The answer is computed by finding the smallest payable amount in each residue class of the smallest coin.',
+        payable: '{n} can be paid',
+        notPayable: '{n} cannot be paid',
+      },
     },
 
     fields: {
@@ -475,6 +646,23 @@ export const translations = {
       upToX: 'Up to x',
       realS: 'Real s > 1',
       termsN: 'Terms N',
+      numerator: 'Numerator',
+      denominator: 'Denominator',
+      decimalNumber: 'Decimal number x',
+      pointPx: 'P: x-coordinate',
+      pointPy: 'P: y-coordinate',
+      pointQx: 'Q: x-coordinate',
+      pointQy: 'Q: y-coordinate',
+      multiplierK: 'Multiplier k',
+      integerK: 'Integer k',
+      numberBase: 'Number base (2–36)',
+      repeatingNumber: 'Number, repeating part in brackets',
+      coinList: 'Coin values (comma separated)',
+      amount: 'Amount to pay',
+      privateKeyX: 'Private key x',
+      randomK: 'Random k',
+      messageNumber: 'Message m (a number)',
+      smoothBound: 'Bound for j',
     },
 
     workbench: {
@@ -657,6 +845,30 @@ export const translations = {
         description:
           'Sieve of Eratosthenes, π(x) against Li(x), prime races, twin primes, average orders and ζ(s)',
       },
+      continued_fractions: {
+        title: 'Continued fractions',
+        description: 'Terms and convergents of p/q, decimals and √d, with the best rational approximations',
+      },
+      decimal_expansions: {
+        title: 'Repeating decimals',
+        description:
+          'Digits and period of a/b in any base from 2 to 36, and repeating decimals back to fractions',
+      },
+      factorials_binomials: {
+        title: 'Factorials & binomial coefficients',
+        description:
+          'Powers of p in n! (Legendre), zeros at the end of n!, C(n, k) mod p (Lucas) and Kummer’s carries',
+      },
+      coin_problem: {
+        title: 'The coin problem',
+        description:
+          'The largest amount that given coins cannot pay (the Frobenius number), every gap, and how to pay any amount',
+      },
+      elliptic_curves: {
+        title: 'Elliptic curves mod p',
+        description:
+          'Points of y² ≡ x³ + ax + b (mod p), point addition step by step, multiples kP and orders',
+      },
     },
 
     insights: {
@@ -789,6 +1001,45 @@ export const translations = {
         history:
           'Gauss conjectured the Prime Number Theorem as a teenager; Hadamard and de la Vallée Poussin proved it independently in 1896, using Riemann’s ζ.',
       },
+      continued_fractions: {
+        pedagogy:
+          'Take the whole part, flip what is left, and repeat. For a fraction this is Euclid’s algorithm; for a square root the terms repeat forever. Stopping early gives unusually good fractions: 355/113 matches π to six decimal places.',
+        theorem:
+          '\\left| x - \\frac{h_n}{k_n} \\right| < \\frac{1}{k_n k_{n+1}}, \\qquad h_n k_{n-1} - h_{n-1} k_n = (-1)^{n-1}',
+        history:
+          'Euler gave the first systematic treatment in 1737. Lagrange proved in 1770 that the terms eventually repeat exactly for the irrational roots of quadratic equations with integer coefficients.',
+      },
+      decimal_expansions: {
+        pedagogy:
+          'Each step of long division multiplies the remainder by 10 modulo b. So the period of 1/b is the order of 10 modulo b: 1/7 has period 6 because 10 is a primitive root of 7.',
+        theorem:
+          '\\gcd(b, 10) = 1,\\; b > 1 \\implies \\text{period of } \\tfrac{1}{b} = \\operatorname{ord}_b(10)',
+        history:
+          'Gauss tabulated periods of decimal expansions and explained them with primitive roots in the Disquisitiones Arithmeticae (1801). Whether 10 is a primitive root of infinitely many primes is still open (Artin’s conjecture, 1927).',
+      },
+      factorials_binomials: {
+        pedagogy:
+          'Factorials grow too fast to compute, but their divisibility is easy to read from base-p digits. The same digits decide C(n, k) mod p, which is why Pascal’s triangle modulo a prime looks like a fractal.',
+        theorem:
+          'v_p(n!) = \\sum_{i \\ge 1} \\left\\lfloor \\frac{n}{p^i} \\right\\rfloor, \\qquad \\binom{n}{k} \\equiv \\prod_i \\binom{n_i}{k_i} \\pmod{p}',
+        history:
+          'The factorial formula is named after Legendre, who published it in his book on number theory. Kummer found the carry rule in 1852, and Lucas published his theorem in 1878.',
+      },
+      coin_problem: {
+        pedagogy:
+          'This is ax + by = c with x, y ≥ 0. Every large enough c works once the coins have no common factor. With two coins the last failure is ab − a − b, and exactly half of the numbers from 0 to ab − a − b fail.',
+        theorem:
+          '\\gcd(a, b) = 1 \\implies g(a, b) = ab - a - b, \\qquad N(a, b) = \\frac{(a-1)(b-1)}{2}',
+        history:
+          'Sylvester counted the gaps for two coins in the 1880s; Frobenius raised the general problem in his lectures. For coins 6, 9 and 20 it is known as the McNugget problem, with answer 43.',
+      },
+      elliptic_curves: {
+        pedagogy:
+          'Three points of the curve on one line add up to zero. That single rule turns the points into a finite group, one in which multiplying is easy and undoing it is hard.',
+        theorem: '\\left| \\#E(\\mathbb{F}_p) - (p + 1) \\right| \\le 2\\sqrt{p}',
+        history:
+          'Hasse proved the bound on the number of points in the 1930s. Koblitz and Miller independently proposed elliptic curves for cryptography in 1985, and Lenstra used them for factoring in 1987.',
+      },
     },
 
     steps: {
@@ -838,6 +1089,26 @@ export const translations = {
       crt: {
         reduceRow: 'Row {row}: solve this linear congruence on its own.',
         mergeStep: 'Merge moduli {m1} and {m2} (gcd = {gcd}).',
+      },
+      elgamal: {
+        publicKey: 'The receiver computes the public key h = gˣ.',
+        first: 'The sender picks k and computes c₁ = gᵏ.',
+        second: 'The sender hides m by multiplying it by hᵏ.',
+        shared: 'The receiver finds the same factor as c₁ˣ = g^(kx) = hᵏ.',
+        recover: 'Divide it out to get m back.',
+      },
+      curve: {
+        chord: 'Find the slope λ of the line through P and Q.',
+        tangent: 'P = Q, so find the slope λ of the tangent at P.',
+        third: 'Find the x-coordinate of the third intersection point.',
+        reflect: 'Reflect that point to get the y-coordinate of the sum.',
+        vertical: 'The line is vertical, because Q = −P. The sum is the point at infinity.',
+      },
+      decimals: {
+        shift: 'Shift by one period and subtract, so the repeating parts cancel.',
+        divide: 'Solve for x.',
+        terminating: 'Write the digits over a power of ten.',
+        reduce: 'Divide the numerator and denominator by {d}.',
       },
     },
 
@@ -929,6 +1200,31 @@ export const translations = {
       dirichletRange: 'Choose 1 ≤ n ≤ {max}.',
       countingRange: 'Choose a value between {min} and {max}.',
       zetaNeedsS: 'The series converges only for s > 1 (this tool accepts s ≤ 64).',
+      inputTooLong: 'Use numbers with at most {max} digits.',
+      denominatorZero: 'The denominator must not be 0.',
+      invalidDecimal: 'Enter a decimal number such as 3.14159.',
+      sqrtIsWhole: '{d} is a perfect square, so its square root is a whole number.',
+      curveNeedsPrime: 'p must be a prime greater than 3; {p} is not.',
+      curveSingular:
+        '4a³ + 27b² ≡ 0 (mod {p}), so this curve has a singular point and is not an elliptic curve. Change a or b.',
+      curveTooLarge: 'All points are listed only for p ≤ {max}. Adding and multiplying points still work.',
+      pointNotOnCurve: '({x}, {y}) is not on the curve.',
+      multiplierMustBePositive: 'The multiplier k must be at least 1.',
+      requiresNonNegative: 'Enter a number that is 0 or larger.',
+      binomialRange: 'C(n, k) needs 0 ≤ k ≤ n.',
+      primeTooLarge: 'Choose a prime up to {max}.',
+      baseRange: 'Choose a base from 2 to 36.',
+      periodTooLong: 'The digits do not repeat within {max} places. Choose a smaller denominator.',
+      invalidRepeating: 'Write the number like 0.1(6), with the repeating digits in brackets.',
+      invalidCoins: 'Enter positive whole numbers separated by commas or spaces.',
+      coinTooLarge: 'Coin values go up to {max}.',
+      tooManyCoins: 'Use at most {max} different coins.',
+      smallestCoinTooLarge: 'The smallest coin can be at most {max}.',
+      coinsShareFactor:
+        'Every coin is a multiple of {d}, so infinitely many amounts cannot be paid and there is no largest one.',
+      elgamalSecretRange: 'The private key x and the random k must lie between 1 and {max}.',
+      elgamalMessageRange: 'The message must satisfy 1 ≤ m < {p}.',
+      baseBelowN: 'Choose a base a between 2 and {max}.',
     },
 
     wiki: {
@@ -1111,6 +1407,67 @@ export const translations = {
       readOnline: 'Çevrimiçi oku',
     },
 
+    graphs: {
+      tooLarge: 'Bu sayılar anlaşılır bir çizim için fazla büyük.',
+      lineTitle: 'Doğru ve tam sayı çözümleri',
+      lineCaption: 'Her nokta bir tam sayı çözümüdür. Bir noktadan sonrakine geçerken x {dx}, y {dy} kadar değişir.',
+      lineMissTitle: 'Doğru hiçbir tam sayı noktasından geçmez',
+      lineMissCaption:
+        'Noktalar, koordinatları tam sayı olan noktalardır. Doğru bazılarına çok yaklaşabilir ama hiçbirinin tam üzerinden geçmez.',
+      pellTitle: 'x² − {d}y² = 1 hiperbolü',
+      pellCaption:
+        'İşaretli noktalar: aşikâr çözümler (±1, 0) ve temel çözümler (±{x}, ±{y}). Diğer bütün çözümler daha uzaktadır.',
+      mordellTitle: '{equation} eğrisi',
+      mordellCaption:
+        'Eğri x eksenine göre simetrik olduğundan noktalar (x, y) ve (x, −y) çiftleri hâlinde gelir. Bulunan {total} noktadan {shown} tanesi görünüyor.',
+      mordellEmpty: 'Aramada tam sayı noktası bulunamadı; yalnızca eğri çizildi.',
+      circleTitle: 'x² + y² = {n} çemberindeki tam sayı noktaları',
+      circleCaption: 'Çember üzerindeki tam sayı koordinatlı nokta sayısı: {count}. İşaret ve sıra ayrı sayılır; bu sayı r₂({n}) değeridir.',
+      circleEmpty: 'Çember, koordinatları tam sayı olan hiçbir noktadan geçmez.',
+      powersTitle: '{m} modülüne göre {a} sayısının kuvvetleri',
+      powersCaption: '1’den başlayın ve her okta {a} ile çarpın. Yol {order} adım sonra 1’e döner.',
+      powersTail:
+        '{a} ile {m} ortak bölene sahip olduğundan kuvvetler bir daha 1’e dönmez. Sonunda {cycle} uzunluğunda bir döngüye girerler.',
+      powersResult: 'Halka içindeki sayı, {value}, yukarıdaki sonuçtur.',
+      powersPrimitive: 'Yol {phi} birimin hepsinden geçer; dolayısıyla {a} bir ilkel köktür.',
+      powersNotPrimitive: 'Yol {phi} birimin yalnızca {order} tanesinden geçer; dolayısıyla {a} ilkel kök değildir.',
+      powersTailNoRoot: 'Yalnızca birimler ilkel kök olabilir; dolayısıyla {a} ilkel kök değildir.',
+      residueTitle: '{p} modülüne göre kareler',
+      residueSame:
+        'Dolu: kalanlar. Boş: kalan olmayanlar. {p} ≡ 1 (mod 4) olduğundan a ile −a hep aynı türdendir; sol ve sağ yarı birbirinin aynısıdır.',
+      residueOpposite:
+        'Dolu: kalanlar. Boş: kalan olmayanlar. {p} ≡ 3 (mod 4) olduğundan a ile −a hep zıt türdendir; sol ve sağ yarı birbirinin tersidir.',
+      residueRing: 'Halka içindeki sayı: a ≡ {a}.',
+      rhoTitle: '{p} modülüne göre ρ şekli',
+      rhoCaption:
+        'Dizi {p} çarpanına göre incelendiğinde {tail} terimlik bir kuyruğu, ardından {cycle} terimlik bir döngüsü vardır. Döngüde buluşan iki terimin farkı {p} sayısının katıdır; EBOB bunu ortaya çıkarır.',
+      euclidTitle: 'Dikdörtgen üzerinde Öklid algoritması',
+      euclidCaption:
+        '{a} × {b} dikdörtgeninden olabilecek en büyük kareleri kesin, kalan parçada aynısını yineleyin. Her renk bir bölme adımıdır; son karelerin kenarı {g}, yani EBOB’dur.',
+      euclidHidden: 'En küçük kareler burada gösterilemeyecek kadar küçük.',
+      divisorTitle: 'Bölenlerin birbirine bağlanışı',
+      divisorCaption: 'Bir çizgiyi izlemek tek bir asalla çarpmaktır:',
+      divisorPrimes: 'Bölenler yalnızca en çok üç farklı asal çarpanı olan sayılar için çizilir.',
+      cfTitle: 'Dikdörtgendeki kareler olarak terimler',
+      cfCaption:
+        '{a} × {b} dikdörtgeninden olabilecek en büyük kareleri kesin, kalan parçada aynısını yineleyin. Büyükten küçüğe her boydaki kare sayısı, sürekli kesrin terimlerini verir (baştaki 0 için kare yoktur).',
+      curveModTitle: '{p} modülüne göre eğrinin noktaları',
+      curveModCaption:
+        'Her nokta 0 ≤ x, y < {p} koşulunu sağlayan bir (x, y) noktasıdır. Kesikli çizgi y = {p}/2 doğrusudur; P ile −P bu doğruya göre simetriktir. Sonsuzdaki 𝒪 noktası çizilemez.',
+      pascalTitle: '{p} modülüne göre Pascal üçgeni',
+      pascalCaption:
+        'İlk {rows} satır. Renkli hücreler {p} sayısına bölünmeyen binom katsayıları, gri hücreler {p} sayısının katlarıdır. Desenin kendi içinde yinelenmesinin nedeni Lucas teoremidir.',
+      pascalRing: 'Halka içindeki hücre C({n}, {k}) değeridir.',
+      pascalPrimes: 'Pascal üçgeni yalnızca 31’e kadar olan asallar için çizilir.',
+      remainderTitle: '{b} ile uzun bölmede kalanlar',
+      remainderCaption:
+        'Halka içindeki kalandan başlayın. Her ok {base} ile çarpıp {b} modülüne göre indirger ve bir basamak daha verir.',
+      remainderEnds: 'Yol 0’a ulaşır, bu yüzden açılım sona erer.',
+      remainderLoops: 'Yol {period} uzunluğunda bir döngüye girer; basamaklar da onunla birlikte yinelenir.',
+      coinTitle: 'Hangi tutarlar ödenebilir',
+      coinCaption:
+        'Her satırda en küçük paranın değeri kadar, yani {m} tutar vardır. Bir tutar ödenebiliyorsa aynı sütunda altındaki her tutar da ödenebilir. Ödenemeyen son tutar {f} olur.',
+    },
     solvers: {
       compute: 'Hesapla',
       saveToHistory: 'Geçmişe kaydet',
@@ -1164,7 +1521,7 @@ export const translations = {
       eulerCriterion: 'Euler kriteri',
       quadraticResidue: 'Karesel kalan',
       quadraticNonResidue: 'Karesel kalan değil',
-      divisibleByP: "p'ye bölünüyor",
+      divisibleByP: 'p’ye bölünüyor',
       witnessRoot: 'Tanık: {x}² ≡ {a} (mod {p})',
       jacobiSymbol: 'Jacobi sembolü',
       jacobiNote:
@@ -1184,7 +1541,7 @@ export const translations = {
       totientMeaning: '1 … {n} aralığında {n} ile aralarında asal olan tam {phi} sayı vardır.',
       primeFactorBreakdown: 'Asal çarpan katkıları',
       primeFactorRow: 'p = {p}, kuvvet {k}',
-      modeLabel: 'Mod',
+      modeLabel: 'Çalışma modu',
       listTruncated: '{total} öğeden {shown} tanesi gösteriliyor.',
       primitive: {
         modeRoots: 'İlkel kökler',
@@ -1194,14 +1551,14 @@ export const translations = {
         doesNotExist: '{n} sayısının ilkel kökü yoktur',
         form: {
           small: 'n = 2 ve n = 4, Uₙ grubunun devirli olduğu küçük durumlardır.',
-          oddPrimePower: 'n tek bir asalın kuvvetidir, dolayısıyla Uₙ devirlidir.',
-          twiceOddPrimePower: 'n, tek bir asal kuvvetinin iki katıdır, dolayısıyla Uₙ devirlidir.',
+          oddPrimePower: 'n, 2’den farklı bir asalın kuvvetidir, dolayısıyla Uₙ devirlidir.',
+          twiceOddPrimePower: 'n, 2’den farklı bir asalın kuvvetinin iki katıdır, dolayısıyla Uₙ devirlidir.',
           highPowerOfTwo:
             'k ≥ 3 için n = 2ᵏ: hiçbir birimin mertebesi φ(n) olamaz, çünkü mümkün en büyük mertebe 2ᵏ⁻²’dir.',
           severalOddPrimes:
-            'n’nin iki farklı tek asal çarpanı vardır, dolayısıyla Uₙ devirli değildir.',
+            'n’nin 2’den farklı en az iki asal çarpanı vardır, dolayısıyla Uₙ devirli değildir.',
           fourDividesN:
-            '4 sayısı n’yi böler ve n’nin tek bir asal çarpanı vardır, dolayısıyla Uₙ devirli değildir.',
+            '4 sayısı n’yi böler ve n’nin 2’den farklı bir asal çarpanı vardır, dolayısıyla Uₙ devirli değildir.',
         },
         allRoots: '{count} ilkel kökün tamamı (sayıları her zaman φ(φ(n))’dir)',
         tooManyToList:
@@ -1230,7 +1587,7 @@ export const translations = {
         fermatNotCoprime: 'EBOB({a}, {n}) = {gcd} > 1, dolayısıyla n bileşiktir.',
         millerHeading: 'Miller testi, taban {a}',
         millerExplain:
-          'a^((n−1)/2) ile başla. −1 “geçer” demektir; ±1 dışındaki her değer “kalır” demektir; üs çiftken +1 çıkarsa üssü yarıya indirip yeniden bak.',
+          'a^((n−1)/2) ile başlayın. −1 “geçer” demektir; ±1 dışındaki her değer “kalır” demektir; üs çiftken +1 çıkarsa üssü yarıya indirip yeniden bakın.',
         stepPass: 'geçer',
         stepFail: 'kalır',
         stepContinue: '+1, yarıya indir',
@@ -1255,7 +1612,7 @@ export const translations = {
         modeExponent: 'Üs şifresi',
         modeDh: 'Anahtar değişimi',
         modeRsa: 'RSA',
-        modeSharing: 'Gizli paylaşım',
+        modeSharing: 'Sır paylaşımı',
         inputText: 'Metin',
         inputNumbers: 'Sayılar',
         inputType: 'Mesaj türü',
@@ -1267,15 +1624,17 @@ export const translations = {
           'A–Z harfleri 1–26 olur (diğer karakterler yok sayılır). k harflik bir blok, ilk harf birler basamağı olacak şekilde 26 tabanında okunur; blok boyutu 0 tüm mesajı tek bir sayı olarak gönderir.',
         explain: {
           affine:
-            'm ≡ ax + b (mod n) ile şifrele, x ≡ a′(m − b) ile çöz; bunun için EBOB(a, n) = 1 gerekir. Sezar şifresi a = 1, b = 3, n = 26 durumudur.',
+            'm ≡ ax + b (mod n) ile şifreleyin, x ≡ a′(m − b) ile çözün; bunun için EBOB(a, n) = 1 gerekir. Sezar şifresi a = 1, b = 3, n = 26 durumudur.',
           exponent:
-            'p asal ve EBOB(e, p − 1) = 1 iken c ≡ xᵉ (mod p) ile şifrele; f ≡ e⁻¹ (mod p − 1) ile çöz, çünkü Fermat’nın küçük teoremine göre x^(ef) ≡ x.',
+            'p asal ve EBOB(e, p − 1) = 1 iken c ≡ xᵉ (mod p) ile şifreleyin; f ≡ e⁻¹ (mod p − 1) ile çözün, çünkü Fermat’nın küçük teoremine göre x^(ef) ≡ x.',
           dh:
             'Alice ve Bob p ile g üzerinde açıkça anlaşır, m ve n’yi gizli tutar, gᵐ ve gⁿ değerlerini paylaşır; g^(mn) sayısını hiç göndermeden ikisi de ona ulaşır.',
           rsa:
             'n = pq ve e açıklanır; d ≡ e⁻¹ (mod φ(n)) gizli tutulur. Herkes xᵉ hesaplayabilir, ama işlemi geri almak için φ(n) — bilindiği kadarıyla da n’nin çarpanları — gerekir.',
           sharing:
-            'Bir K sırrını üç kişi arasında öyle paylaştır ki herhangi ikisi Çin Kalan Teoremi ile onu yeniden kurabilsin, ama hiçbiri tek başına kuramasın.',
+            'Bir K sırrını üç kişi arasında öyle paylaştırın ki herhangi ikisi Çin Kalan Teoremi ile onu yeniden kurabilsin, ama hiçbiri tek başına kuramasın.',
+          elgamal:
+            'ElGamal, Diffie–Hellman’ı bir şifreleme yöntemine dönüştürür. Alıcı h = gˣ değerini açıklar, x’i gizli tutar. Gönderen rastgele bir k seçip (gᵏ, m·hᵏ) çiftini yollar; hᵏ çarpanını yalnızca x’i bilen kaldırabilir.',
         },
         keys: 'Anahtarlar',
         inverseNote: '{a}⁻¹ ≡ {inverse} (mod {n}) çarpmayı geri alır.',
@@ -1288,6 +1647,10 @@ export const translations = {
         sharingHeading: 'Anahtarlar ve yeniden kurma',
         person: 'Kişi',
         reconstruct: 'Herhangi iki anahtar ÇKT ile K₀’ı yeniden kurar ve K = K₀ mod p:',
+        modeElgamal: 'ElGamal',
+        elgamalHeading: 'ElGamal ile şifreleme ve çözme',
+        elgamalWarning:
+          'Her mesaj için yeni bir k kullanın: aynı k ile iki şifreli metnin oranı, mesajların oranını açığa çıkarır.',
       },
       crt: {
         reductionsHeading: 'Katsayılı satırlar önce çözülür',
@@ -1298,7 +1661,7 @@ export const translations = {
       hensel: {
         heading: 'Asal kuvvetler + ÇKT (Hensel yükseltmesi)',
         explain:
-          '{m} sayısının her asal kuvvetine göre ayrı ayrı çöz, her kökü Hensel lemması ile p’den p², p³, … modüllerine yükselt, sonra parçaları Çin Kalan Teoremi ile birleştir.',
+          '{m} sayısının her asal kuvvetine göre ayrı ayrı çözün, her kökü Hensel lemması ile p’den p², p³, … modüllerine yükseltin, sonra parçaları Çin Kalan Teoremi ile birleştirin.',
         componentRoots: '{m} modülüne göre {count} kök',
         showLifting: 'Yükseltme adımlarını göster',
         combined: 'Kök sayısı: {product} = {count} ({m} modülüne göre)',
@@ -1339,7 +1702,7 @@ export const translations = {
         fromPQ: '(p, q) çiftinden üçlü',
         primitive: 'İlkel üçlü ({x}, {y}, {z}); üçgen alanı {area}.',
         notPrimitive:
-          '({x}, {y}, {z}) bir üçlüdür ama ilkel değildir: p ve q aralarında asal ve farklı paritede olmalıdır.',
+          '({x}, {y}, {z}) bir üçlüdür ama ilkel değildir: p ve q aralarında asal, biri tek diğeri çift olmalıdır.',
         tripleCount: 'Hipotenüsü ≤ {n} olan {count} üçlü, bunların {primitive} tanesi ilkel',
       },
       curves: {
@@ -1358,19 +1721,21 @@ export const translations = {
           'Arama yalnızca nokta bulabilir; sınırın ötesinde nokta olmadığını kanıtlamak §15.3’tekiler gibi kongrüans argümanları gerektirir.',
       },
       factoring: {
-        modeFermat: 'Fermat çarpanlama',
+        modeFermat: 'Fermat yöntemi',
         modeRho: 'Pollard rho',
         modeFermatNumbers: 'Fermat sayıları',
         modeMersenne: 'Mersenne ve Lucas–Lehmer',
         explain: {
           fermat:
-            'n = s² − t² = (s + t)(s − t) yaz: s = ⌈√n⌉ ile başla ve s² − n tam kare olana kadar artır. İki çarpan birbirine yakınsa hızlıdır.',
+            'n = s² − t² = (s + t)(s − t) yazın: s = ⌈√n⌉ ile başlayın ve s² − n tam kare olana kadar artırın. İki çarpan birbirine yakınsa hızlıdır.',
           rho:
-            'x ↦ x² + c (mod n) dönüşümünü yinele ve xₖ ile x₂ₖ’yı karşılaştır. EBOB(x₂ₖ − xₖ, n) aşikâr değilse bir çarpandır — çoğu zaman deneme bölmesinden çok önce bulunur.',
+            'x ↦ x² + c (mod n) dönüşümünü yineleyin ve xₖ ile x₂ₖ’yı karşılaştırın. EBOB(x₂ₖ − xₖ, n) aşikâr değilse bir çarpandır — çoğu zaman deneme bölmesinden çok önce bulunur.',
           fermatNumbers:
             'Fermat her Fₖ = 2^(2ᵏ) + 1 sayısının asal olduğunu sanıyordu. Yalnızca F₀ … F₄’ün asal olduğu biliniyor; Euler 641 | F₅ olduğunu buldu.',
           mersenne:
             'Mₚ = 2ᵖ − 1 ancak p asalsa asal olabilir. Lucas–Lehmer testi bunu p − 2 kare almayla belirler ve her Mersenne asalı bir çift mükemmel sayı verir.',
+          pMinusOne:
+            'a’nın sırayla 2, 3, 4, … kuvvetlerini alın; üs j! olur. Bir p asal çarpanı için p − 1, j!’i böldüğü anda Fermat’nın küçük teoremi gereği p, EBOB(a^(j!) − 1, n) içinde ortaya çıkar. p − 1’in yalnızca küçük asal çarpanları varsa hızlıdır.',
         },
         fermatFound: '{tries} farklı s değerinden sonra bulundu',
         fermatGaveUp: '{tries} s değerinden sonra çarpan bulunamadı',
@@ -1390,12 +1755,19 @@ export const translations = {
         compositeExponent:
           '{p} bileşik ve 2ᵃ − 1 sayısı 2^(ab) − 1’i böler; burada {divisor} bir çarpandır.',
         perfect: 'Mükemmel sayı 2^({p} − 1)·(2^{p} − 1) = {value}',
+        modePMinusOne: 'Pollard p − 1',
+        pMinusFound: 'j = {j} adımında çarpan bulundu',
+        pMinusLucky: 'a tabanının n ile zaten ortak çarpanı var',
+        pMinusNone: 'j = {j} değerine kadar çarpan bulunamadı. Daha büyük bir sınır deneyin.',
+        pMinusCollapsed:
+          'j = {j} adımında tüm çarpanlar aynı anda ortaya çıktı, bu yüzden ayrılamıyorlar. Başka bir taban deneyin.',
+        pMinusWhy: 'Yöntem işe yaradı, çünkü {p} − 1 küçük asalların çarpımıdır:',
       },
       arith: {
         modeProfile: 'n’nin profili',
         modeDirichlet: 'Dirichlet çarpımı',
         modeInversion: 'Möbius ters çevirme',
-        modeThabit: 'Sabit kuralı',
+        modeThabit: 'Sabit bin Kurra kuralı',
         fn: {
           I: 'birim',
           u: 'sabit 1',
@@ -1435,13 +1807,13 @@ export const translations = {
         raceMod3: 'mod 3',
         raceModulus: 'Yarış modülü',
         explain: {
-          sieve: 'Her p ≤ √n asalının katlarını sil; geriye kalanlar asaldır.',
+          sieve: 'Her p ≤ √n asalının katlarını silin; geriye kalanlar asaldır.',
           counting:
             'Asal Sayı Teoremi: π(x) ~ x / ln x. Gauss’un logaritmik integrali Li(x) = ∫₂ˣ dt / ln t çok daha iyi bir tahmindir.',
           race:
-            'Her kalan sınıfındaki asalları say. İki takım da sonsuzdur, ama kalan olmayan takım neredeyse her zaman öndedir (Chebyshev yanlılığı).',
+            'Her kalan sınıfındaki asalları sayın. İki takım da sonsuzdur, ama kalan olmayan takım neredeyse her zaman öndedir (Chebyshev yanlılığı).',
           twins:
-            'İkisi de asal olan p, p + 2 çiftleri. Sonsuz sayıda olup olmadıkları bilinmiyor; Hardy–Littlewood sezgisi kaç tane olacağını tahmin eder.',
+            'İkisi de asal olan p, p + 2 çiftleri. Sonsuz sayıda olup olmadıkları bilinmiyor; Hardy–Littlewood’un sezgisel yaklaşımı kaç tane olacağını öngörür.',
           averages: 'τ, σ ve φ’nin tek tek değerleri zıplar, ama ortalamaları düzgün büyür.',
           zeta:
             'Gerçel s > 1 için ζ(s) hem tüm n üzerinde bir toplam hem de tüm asallar üzerinde bir çarpımdır — asallarla analiz arasındaki köprü.',
@@ -1478,6 +1850,102 @@ export const translations = {
         powers: 'Kuvvetler',
         units: 'Birimler (vurgulu): {units}. Mertebeler: {orders}.',
       },
+      cf: {
+        modeFraction: 'Kesir p/q',
+        modeDecimal: 'Ondalık sayı',
+        modeSqrt: 'Karekök √d',
+        explain: {
+          fraction:
+            'Sürekli kesir bir sayıyı a₀ + 1/(a₁ + 1/(a₂ + …)) biçiminde yazar. p/q için terimler Öklid algoritmasının bölümleridir; bu yüzden liste her zaman sona erer.',
+          decimal:
+            '3,14159265 gibi bir ondalık sayı girin ve ona en yakın basit kesirleri bulun. Sayı tam olarak yazıldığı gibi alınır.',
+          sqrt:
+            'd tam kare değilse √d’nin terimleri hiç bitmez, ama a₁’den başlayarak yinelenir. Periyodun son terimi her zaman 2a₀’dır.',
+        },
+        finiteHeading: '{count} terimli sürekli kesir',
+        periodHeading: '√{d}, {length} uzunluğunda bir periyotla yinelenir',
+        convergentsExplain:
+          'Listeyi erken kesmek yakınsakları verir. Her yakınsak, sayıya paydası daha küçük olan her kesirden daha yakındır (başlangıçtaki a₀ tam sayısı istisna olabilir) ve yakınsaklar sırayla sayının altında ve üstünde kalır.',
+        convergent: 'Yakınsak',
+        error: 'Uzaklık',
+        truncated: 'Liste uzun olduğundan yalnızca ilk terimler gösteriliyor.',
+      },
+      ec: {
+        modePoints: 'Tüm noktalar',
+        modeAdd: 'P + Q toplama',
+        modeMultiply: 'kP çarpımı',
+        explain: {
+          points:
+            'y² ≡ x³ + ax + b (mod p) denkliğinin tüm çözümleri, sonsuzdaki 𝒪 noktasıyla birlikte listelenir. Bu noktalar bir grup oluşturur.',
+          add:
+            'P ile Q’dan geçen doğru eğriyi üçüncü bir noktada keser; bu noktanın yansıması P + Q’dur. P = Q ise P’deki teğet kullanılır.',
+          multiply:
+            'kP, P’nin kendisiyle k kez toplanmasıdır. İkiye katlama sayesinde çok büyük k için bile hızlıdır, ama P ve kP’den k’yı bulmak zordur. Eliptik eğri kriptografisi bu farka dayanır.',
+        },
+        countHeading: '𝒪 dâhil {count} nokta',
+        hasseNote:
+          'Hasse teoremi: nokta sayısı p + 1’den en çok 2√p kadar farklıdır; burada {low} ile {high} arasında olmalıdır.',
+        sumHeading: 'İki noktanın toplamı',
+        multipleHeading: 'kP noktası',
+        pointOrder: 'P’nin mertebesi',
+        orderUnknown: 'bulunamadı (p çok büyük)',
+        multiplesTruncated: 'İlk {shown} kat gösteriliyor.',
+      },
+      fact: {
+        modeFactorial: 'n! içindeki asal kuvvet',
+        modeBinomial: 'Binom katsayısı C(n, k) mod p',
+        explain: {
+          factorial:
+            'n! hesaplanmadan p asalının n!’i kaç kez böldüğü bulunur. Önce p’nin katlarını, sonra p², p³, … sayılarının katlarını sayın.',
+          binomial:
+            'n ve k’yı p tabanında yazın. Lucas teoremine göre C(n, k), karşılıklı basamakların binom katsayılarının çarpımına denktir.',
+        },
+        exponentHeading: '{n}! içinde {p} asalının kuvveti: {e}',
+        digitSumNote:
+          'Kısa yol: n’nin {p} tabanındaki basamaklarının toplamı {sum} olur ve yalnızca bu toplam aynı sonucu verir.',
+        trailingZeros: '{n}! sonundaki sıfır sayısı',
+        binomialHeading: '{p} tabanında basamak basamak',
+        carry: 'Elde',
+        kummerSome:
+          'Kummer teoremi: k ile n − k sayılarını {p} tabanında toplarken {count} kez elde oluşur; dolayısıyla {p}, C(n, k) sayısını tam {count} kez böler.',
+        kummerNone:
+          'Kummer teoremi: k ile n − k sayılarını {p} tabanında toplarken hiç elde oluşmaz; dolayısıyla {p}, C(n, k) sayısını bölmez.',
+      },
+      expansion: {
+        modeExpand: 'Kesir → basamaklar',
+        modeFraction: 'Devirli → kesir',
+        explain: {
+          expand:
+            'b ile uzun bölmede yalnızca b farklı kalan olabilir; bu yüzden biri mutlaka yeniden gelir ve oradan sonra basamaklar yinelenir. 2 ile 36 arasındaki her taban kullanılabilir.',
+          fraction:
+            'Devreden basamakları parantez içinde yazın: 0,1(6), 0,1666… demektir. Sayı sonluysa parantez kullanmayın.',
+        },
+        terminates: 'Açılım {count} basamak sonra biter',
+        repeats: 'Basamaklar {period} uzunluğunda bir periyotla yinelenir',
+        preperiod: 'Periyottan önceki basamaklar',
+        period: 'Periyot uzunluğu',
+        digit: 'Basamak',
+        orderNote:
+          'b’den {base} ile ortak olan tüm asalları çıkarın; geriye {core} kalır. Periyot, {base} sayısının {core} modülüne göre mertebesidir.',
+        fullPeriod:
+          'Periyot {max}: {b} asalı için olabilecek en uzun değer. Dolayısıyla {base}, {b} modülüne göre ilkel köktür.',
+        shortPeriod:
+          'Periyot {max} sayısını böler ama ondan küçüktür; dolayısıyla {base}, {b} modülüne göre ilkel kök değildir.',
+        fractionHeading: 'En sade kesir olarak',
+        negativeNote: 'Aşağıdaki adımlar sayının eksi işareti olmadan yapılmıştır.',
+      },
+      coins: {
+        explain:
+          'Her paradan sınırsız sayıda varsa hangi tutarlar tam olarak ödenebilir? Paraların ortak böleni yoksa yalnızca sonlu sayıda tutar ödenemez; bunların en büyüğü Frobenius sayısı g’dir.',
+        largest: 'Ödenemeyen en büyük tutar: {f}',
+        everyAmount: 'Değeri 1 olan bir para var; her tutar ödenebilir',
+        gapCount: 'Ödenemeyen tutar sayısı',
+        gapHeading: 'Ödenemeyen tutarlar',
+        noFormula:
+          'Üç veya daha çok para için basit bir formül yoktur. Sonuç, en küçük paraya göre her kalan sınıfındaki ödenebilen en küçük tutar bulunarak hesaplanır.',
+        payable: '{n} ödenebilir',
+        notPayable: '{n} ödenemez',
+      },
     },
 
     fields: {
@@ -1490,7 +1958,7 @@ export const translations = {
       constantB: 'Sabit b',
       constantC: 'Sabit c',
       modulusM: 'Modül m',
-      oddPrimeP: 'Tek asal p',
+      oddPrimeP: 'Asal p (p ≠ 2)',
       baseA: 'Taban a',
       exponentE: 'Üs e',
       targetValueB: 'Hedef değer b',
@@ -1527,7 +1995,7 @@ export const translations = {
       nonSquareD: 'Kare olmayan d',
       constantK: 'Sabit k',
       searchBound: 'Arama sınırı |x|',
-      oddIntegerN: 'Tek tam sayı n',
+      oddIntegerN: 'Tek sayı n',
       seed: 'Başlangıç x₀',
       polynomialShift: 'x² + c içindeki c sabiti',
       indexK: 'İndeks k',
@@ -1538,6 +2006,23 @@ export const translations = {
       upToX: 'x üst sınırı',
       realS: 'Gerçel s > 1',
       termsN: 'Terim sayısı N',
+      numerator: 'Pay',
+      denominator: 'Payda',
+      decimalNumber: 'Ondalık sayı x',
+      pointPx: 'P: x koordinatı',
+      pointPy: 'P: y koordinatı',
+      pointQx: 'Q: x koordinatı',
+      pointQy: 'Q: y koordinatı',
+      multiplierK: 'Çarpan k',
+      integerK: 'Tam sayı k',
+      numberBase: 'Sayı tabanı (2–36)',
+      repeatingNumber: 'Sayı (devreden kısım parantez içinde)',
+      coinList: 'Para değerleri (virgülle ayrılmış)',
+      amount: 'Ödenecek tutar',
+      privateKeyX: 'Gizli anahtar x',
+      randomK: 'Rastgele k',
+      messageNumber: 'Mesaj m (bir sayı)',
+      smoothBound: 'j için sınır',
     },
 
     workbench: {
@@ -1557,7 +2042,7 @@ export const translations = {
       perfectSquare: 'Tam kare: {root}² = {value}',
       notPerfectSquare: 'Tam kare değil',
       fermatProbablePrime: '{a} tabanını geçti — ve {n} asaldır',
-      fermatPseudoprime: '{a} tabanını geçti — ama {n} BİLEŞİKTİR (sözde asal)',
+      fermatPseudoprime: '{a} tabanını geçti — ama {n} BİLEŞİKTİR (sahte asal)',
       fermatComposite: '{a} tabanında kaldı — {n} bileşiktir',
       fermatNotCoprime: 'Atlandı — EBOB({a}, {n}) = {gcd} ≠ 1',
       fermatCaveat:
@@ -1693,7 +2178,7 @@ export const translations = {
       cryptography: {
         title: 'Kriptografi',
         description:
-          'Sezar ve afin şifreler, üs şifresi, Diffie–Hellman, RSA ve ÇKT ile gizli paylaşım',
+          'Sezar ve afin şifreler, üs şifresi, Diffie–Hellman, RSA ve ÇKT ile sır paylaşımı',
       },
       primality: {
         title: 'Asallık testleri ve sahte asallar',
@@ -1701,9 +2186,9 @@ export const translations = {
           'Wilson teoremi, Fermat ve Miller testleri, güçlü sahte asallar ve Carmichael sayıları',
       },
       factoring: {
-        title: 'Çarpanlama yöntemleri ve özel asallar',
+        title: 'Çarpanlara ayırma yöntemleri ve özel asallar',
         description:
-          'Fermat çarpanlama, Pollard rho, Fermat sayıları, Lucas–Lehmer ile Mersenne asalları ve mükemmel sayılar',
+          'Fermat yöntemi, Pollard rho, Fermat sayıları, Lucas–Lehmer ile Mersenne asalları ve mükemmel sayılar',
       },
       sums_of_squares: {
         title: 'Kareler toplamı ve Pisagor üçlüleri',
@@ -1725,13 +2210,36 @@ export const translations = {
         description:
           'Eratosthenes kalburu, π(x) ile Li(x), asal yarışları, ikiz asallar, ortalama mertebeler ve ζ(s)',
       },
+      continued_fractions: {
+        title: 'Sürekli kesirler',
+        description: 'p/q, ondalık sayılar ve √d için terimler, yakınsaklar ve en iyi kesirli yaklaşımlar',
+      },
+      decimal_expansions: {
+        title: 'Devirli ondalık açılımlar',
+        description:
+          'a/b’nin 2–36 arasındaki tabanlarda basamakları ve periyodu; devirli sayıları kesre çevirme',
+      },
+      factorials_binomials: {
+        title: 'Faktöriyeller ve binom katsayıları',
+        description:
+          'n! içinde p’nin kuvveti (Legendre), n! sonundaki sıfırlar, C(n, k) mod p (Lucas) ve Kummer’in elde sayısı',
+      },
+      coin_problem: {
+        title: 'Para problemi',
+        description:
+          'Verilen paralarla ödenemeyen en büyük tutar (Frobenius sayısı), tüm boşluklar ve bir tutarın nasıl ödeneceği',
+      },
+      elliptic_curves: {
+        title: 'Mod p eliptik eğriler',
+        description: 'y² ≡ x³ + ax + b (mod p) noktaları, adım adım nokta toplama, kP katları ve mertebeler',
+      },
     },
 
     insights: {
       gcd_lcm: {
         pedagogy:
           'Öklid algoritması EBOB(a, b) = EBOB(b, a mod b) değişmezine dayanır. Genişletilmiş sürüm katsayıları zincir boyunca geri taşıyarak EBOB’u au + bv = d lineer birleşimi olarak yazar; bu Bezout özdeşliğidir.',
-        theorem: 'a u + b v = \\gcd(a, b) \\quad \\text{öyle ki } u, v \\in \\mathbb{Z}',
+        theorem: 'a u + b v = \\gcd(a, b) \\quad \\text{olacak şekilde } u, v \\in \\mathbb{Z} \\text{ vardır}',
         history:
           'Öklid’in Elemanlar’ının VII. kitabında anlatılır (yaklaşık MÖ 300); katsayılı biçim Claude Gaspard Bachet de Méziriac’a atfedilir (1621).',
       },
@@ -1752,7 +2260,7 @@ export const translations = {
       },
       modular_poly: {
         pedagogy:
-          'Asal bir p modülünde Lagrange teoremi n dereceli bir polinomu en çok n kökle sınırlar. Bileşik modüllerde bu sınır geçersizdir: x² ≡ 1 (mod 8) denkliğinin dört çözümü vardır. Bir pᵉ asal kuvveti modülünde Hensel lemması mod p kökleri birer kuvvet yükseltir; ÇKT ise asal kuvvetleri birbirine yapıştırır.',
+          'Asal bir p modülünde Lagrange teoremi n. dereceden bir polinomu en çok n kökle sınırlar. Bileşik modüllerde bu sınır geçersizdir: x² ≡ 1 (mod 8) denkliğinin dört çözümü vardır. Bir pᵉ asal kuvveti modülünde Hensel lemması mod p kökleri birer kuvvet yükseltir; ÇKT ise asal kuvvetleri birbirine yapıştırır.',
         theorem:
           'f \\not\\equiv 0, \\deg f = n, p \\text{ asal} \\implies f \\text{ mod } p \\text{ en çok } n \\text{ köke sahiptir}',
         history: 'Joseph-Louis Lagrange tarafından 1768’de kanıtlandı.',
@@ -1818,7 +2326,7 @@ export const translations = {
         theorem:
           'n \\text{ asal} \\iff (n-1)! \\equiv -1 \\pmod{n}, \\qquad p \\text{ asal} \\implies a^{p-1} \\equiv 1 \\pmod{p}',
         history:
-          'Wilson teoremini 1000 yılları civarında İbn el-Heysem ifade etti, 1771’de Lagrange kanıtladı. Korselt kriterini 1899’da verdi, ilk örnekleri 1910–12’de Robert Carmichael buldu; Miller (1976) ve Rabin (1980) Miller testini standart olasılıksal asallık testine dönüştürdü.',
+          'Wilson teoremini 1000 yılı civarında İbnü’l-Heysem ifade etti, 1771’de Lagrange kanıtladı. Korselt kriterini 1899’da verdi, ilk örnekleri 1910–12’de Robert Carmichael buldu; Miller (1976) ve Rabin (1980) Miller testini standart olasılıksal asallık testine dönüştürdü.',
       },
       factoring: {
         pedagogy:
@@ -1838,7 +2346,7 @@ export const translations = {
       },
       pell_curves: {
         pedagogy:
-          'Bir rasyonel noktası olan konikte doğrular çizerek sonsuz çok nokta bulunur. x² − dy² = 1 hiperbolünde tam sayı noktaları bir grup oluşturur: hepsini (x₁ + y₁√d)ᵏ bileşimiyle elde et.',
+          'Bir rasyonel noktası olan konikte doğrular çizerek sonsuz çok nokta bulunur. x² − dy² = 1 hiperbolünde tam sayı noktaları bir grup oluşturur: hepsi (x₁ + y₁√d)ᵏ bileşimiyle elde edilir.',
         theorem: '(x_1 + y_1\\sqrt{d})^k = x_k + y_k\\sqrt{d} \\implies x_k^2 - d\\,y_k^2 = 1',
         history:
           'Bileşim kuralını Brahmagupta (628) buldu; Lagrange (1768) Pell denkleminin her zaman çözümü olduğunu kanıtladı. Euler denklemi yanlışlıkla John Pell’e atfetti.',
@@ -1858,6 +2366,45 @@ export const translations = {
           '\\pi(x) \\sim \\frac{x}{\\ln x} \\sim \\mathrm{Li}(x), \\qquad \\zeta(s) = \\sum_{n \\ge 1} n^{-s} = \\prod_p \\left(1 - p^{-s}\\right)^{-1}',
         history:
           'Gauss Asal Sayı Teoremini gençken tahmin etti; Hadamard ve de la Vallée Poussin, Riemann’ın ζ fonksiyonunu kullanarak 1896’da birbirinden bağımsız kanıtladı.',
+      },
+      continued_fractions: {
+        pedagogy:
+          'Tam kısmı alın, kalanı ters çevirin ve yineleyin. Bir kesir için bu Öklid algoritmasıdır; bir karekök için terimler sonsuza dek yinelenir. Erken durmak şaşırtıcı derecede iyi kesirler verir: 355/113, π’yi altı ondalık basamağa kadar tutturur.',
+        theorem:
+          '\\left| x - \\frac{h_n}{k_n} \\right| < \\frac{1}{k_n k_{n+1}}, \\qquad h_n k_{n-1} - h_{n-1} k_n = (-1)^{n-1}',
+        history:
+          'İlk sistemli incelemeyi 1737’de Euler yaptı. Lagrange 1770’te, terimlerin ancak ve ancak tam sayı katsayılı ikinci derece denklemlerin irrasyonel kökleri için bir yerden sonra yinelendiğini kanıtladı.',
+      },
+      decimal_expansions: {
+        pedagogy:
+          'Uzun bölmenin her adımı kalanı b modülüne göre 10 ile çarpar. Bu yüzden 1/b’nin periyodu, 10’un b modülüne göre mertebesidir: 10, 7 modülüne göre ilkel kök olduğundan 1/7’nin periyodu 6’dır.',
+        theorem:
+          '\\gcd(b, 10) = 1,\\; b > 1 \\implies \\tfrac{1}{b} \\text{ periyodu} = \\operatorname{ord}_b(10)',
+        history:
+          'Gauss, ondalık açılımların periyotlarını tablolaştırdı ve Disquisitiones Arithmeticae’de (1801) ilkel köklerle açıkladı. 10’un sonsuz sayıda asala göre ilkel kök olup olmadığı hâlâ bilinmiyor (Artin sanısı, 1927).',
+      },
+      factorials_binomials: {
+        pedagogy:
+          'Faktöriyeller hesaplanamayacak kadar hızlı büyür, ama bölünebilirlikleri p tabanındaki basamaklardan kolayca okunur. C(n, k) mod p değerini de aynı basamaklar belirler; Pascal üçgeninin bir asal modülünde fraktal gibi görünmesi bundandır.',
+        theorem:
+          'v_p(n!) = \\sum_{i \\ge 1} \\left\\lfloor \\frac{n}{p^i} \\right\\rfloor, \\qquad \\binom{n}{k} \\equiv \\prod_i \\binom{n_i}{k_i} \\pmod{p}',
+        history:
+          'Faktöriyel formülü, onu sayılar teorisi kitabında yayımlayan Legendre’ın adını taşır. Kummer elde kuralını 1852’de buldu, Lucas teoremini 1878’de yayımladı.',
+      },
+      coin_problem: {
+        pedagogy:
+          'Bu, x, y ≥ 0 koşuluyla ax + by = c denklemidir. Paraların ortak böleni yoksa yeterince büyük her c için çözüm vardır. İki para için ödenemeyen son tutar ab − a − b’dir ve 0’dan ab − a − b’ye kadar olan sayıların tam yarısı ödenemez.',
+        theorem:
+          '\\gcd(a, b) = 1 \\implies g(a, b) = ab - a - b, \\qquad N(a, b) = \\frac{(a-1)(b-1)}{2}',
+        history:
+          'İki para için boşluk sayısını 1880’lerde Sylvester buldu; genel problemi Frobenius derslerinde ortaya attı. 6, 9 ve 20 paraları için McNugget problemi olarak bilinir; cevabı 43’tür.',
+      },
+      elliptic_curves: {
+        pedagogy:
+          'Eğrinin aynı doğru üzerindeki üç noktasının toplamı sıfırdır. Bu tek kural, noktaları sonlu bir gruba dönüştürür; bu grupta çarpmak kolay, geri almak zordur.',
+        theorem: '\\left| \\#E(\\mathbb{F}_p) - (p + 1) \\right| \\le 2\\sqrt{p}',
+        history:
+          'Nokta sayısına ilişkin sınırı 1930’larda Hasse kanıtladı. Koblitz ve Miller 1985’te birbirinden bağımsız olarak eliptik eğrileri kriptografi için önerdi; Lenstra 1987’de onları çarpanlara ayırmada kullandı.',
       },
     },
 
@@ -1910,13 +2457,33 @@ export const translations = {
         reduceRow: '{row}. satır: bu lineer kongrüansı tek başına çöz.',
         mergeStep: '{m1} ve {m2} modüllerini birleştir (EBOB = {gcd}).',
       },
+      elgamal: {
+        publicKey: 'Alıcı, h = gˣ açık anahtarını hesaplar.',
+        first: 'Gönderen k’yı seçer ve c₁ = gᵏ değerini hesaplar.',
+        second: 'Gönderen, m’yi hᵏ ile çarparak gizler.',
+        shared: 'Alıcı aynı çarpanı c₁ˣ = g^(kx) = hᵏ olarak bulur.',
+        recover: 'Bu çarpana bölerek m’yi geri elde et.',
+      },
+      curve: {
+        chord: 'P ile Q’dan geçen doğrunun eğimi λ’yı bul.',
+        tangent: 'P = Q olduğundan P’deki teğetin eğimi λ’yı bul.',
+        third: 'Üçüncü kesişim noktasının x koordinatını bul.',
+        reflect: 'Toplamın y koordinatını bulmak için bu noktanın yansımasını al.',
+        vertical: 'Q = −P olduğundan doğru düşeydir. Toplam, sonsuzdaki noktadır.',
+      },
+      decimals: {
+        shift: 'Bir periyot kaydırıp çıkar; devreden kısımlar birbirini götürür.',
+        divide: 'x için çöz.',
+        terminating: 'Basamakları onun bir kuvvetine bölünmüş olarak yaz.',
+        reduce: 'Payı ve paydayı {d} ile sadeleştir.',
+      },
     },
 
     engine: {
       invalidInput: 'Her alana tam sayı girin.',
       modulusMustBePositive: 'Modül pozitif bir tam sayı olmalıdır.',
       requiresPositiveInteger: 'Bu fonksiyon pozitif bir tam sayı gerektirir.',
-      requiresIntegerAboveOne: "Bu test 1'den büyük bir tam sayı gerektirir.",
+      requiresIntegerAboveOne: 'Bu test 1’den büyük bir tam sayı gerektirir.',
       factorizationUndefinedForZero: 'Sıfırın asal çarpanlara ayrılışı yoktur.',
       factorizationTooLarge:
         'Arama bütçesi içinde küçük bir çarpan bulunamadı, bu yüzden {n} burada tam olarak çarpanlarına ayrılamadı.',
@@ -1934,10 +2501,10 @@ export const translations = {
         'ord_m(a) yalnızca EBOB(a, m) = 1 iken tanımlıdır, oysa EBOB({a}, {m}) = {gcd}.',
       orderNotFound: 'Çarpımsal mertebe belirlenemedi.',
       legendreRequiresOddPrime:
-        'Legendre sembolü tek bir asal modül gerektirir; {p} böyle değil.',
+        'Legendre sembolü 2’den farklı bir asal modül gerektirir; {p} böyle değil.',
       legendreModulusNotPrime:
         '{p} asal olmadığından Legendre sembolü tanımsızdır. Bunun yerine aşağıdaki Jacobi sembolünü kullanın.',
-      jacobiRequiresOddPositive: 'Jacobi sembolü pozitif ve tek bir modül gerektirir.',
+      jacobiRequiresOddPositive: 'Jacobi sembolünün modülü pozitif bir tek sayı olmalıdır.',
       crtRowUnsolvable:
         '{row}. satır: EBOB({c}, {m}) = {d} sayısı {a} sayısını bölmez, dolayısıyla {c}x ≡ {a} (mod {m}) kongrüansının — ve sistemin — çözümü yoktur.',
       crtIncompatible:
@@ -1948,7 +2515,7 @@ export const translations = {
         '{p} asal çarpanı {limit} tarama sınırının üzerinde, bu yüzden kökleri aranarak bulunamadı.',
       tooManyRoots: '{m} modülüne göre {limit} taneden fazla kök var — listelemek için çok fazla.',
       wilsonTooLarge: '(n − 1)! yalnızca n ≤ {limit} için hesaplanır.',
-      millerRequiresOdd: 'Miller testi 3 veya daha büyük tek bir n gerektirir.',
+      millerRequiresOdd: 'Miller testinde n, 3 veya daha büyük bir tek sayı olmalıdır.',
       millerTrivialBase:
         '{a} tabanı {n} modülüne göre 0 veya ±1’e denktir ve hiçbir şey söylemez. 1 < a < n − 1 seçin.',
       liarCountTooLarge: 'Tüm tabanları saymak n ≤ {limit} ile sınırlıdır.',
@@ -1991,7 +2558,7 @@ export const translations = {
       fermatIndexRange: '0 ≤ k ≤ {max} seçin.',
       lucasLehmerRange: '2 ≤ p ≤ {max} olan bir üs seçin.',
       fermatFactorNeedsOdd:
-        'Fermat yöntemi 3 veya daha büyük tek bir n gerektirir (önce 2 çarpanlarını ayırın).',
+        'Fermat yönteminde n, 3 veya daha büyük bir tek sayı olmalıdır (önce 2 çarpanlarını ayırın).',
       rhoNeedsComposite: '{n} asal, çarpanlarına ayrılacak bir şey yok.',
       squaresTooLarge: 'Gösterimler n ≤ {max} için aranır.',
       pellNeedsD: 'd ≥ 2 seçin.',
@@ -2004,6 +2571,31 @@ export const translations = {
       dirichletRange: '1 ≤ n ≤ {max} seçin.',
       countingRange: '{min} ile {max} arasında bir değer seçin.',
       zetaNeedsS: 'Seri yalnızca s > 1 için yakınsar (bu araç s ≤ 64 kabul eder).',
+      inputTooLong: 'En çok {max} basamaklı sayılar kullanın.',
+      denominatorZero: 'Payda 0 olamaz.',
+      invalidDecimal: '3,14159 gibi bir ondalık sayı girin.',
+      sqrtIsWhole: '{d} tam kare olduğundan karekökü bir tam sayıdır.',
+      curveNeedsPrime: 'p, 3’ten büyük bir asal olmalıdır; {p} böyle değil.',
+      curveSingular:
+        '4a³ + 27b² ≡ 0 (mod {p}) olduğundan bu eğrinin tekil bir noktası vardır ve eliptik eğri değildir. a’yı veya b’yi değiştirin.',
+      curveTooLarge: 'Tüm noktalar yalnızca p ≤ {max} için listelenir. Nokta toplama ve çarpma yine çalışır.',
+      pointNotOnCurve: '({x}, {y}) noktası eğrinin üzerinde değil.',
+      multiplierMustBePositive: 'k çarpanı en az 1 olmalıdır.',
+      requiresNonNegative: '0 veya daha büyük bir sayı girin.',
+      binomialRange: 'C(n, k) için 0 ≤ k ≤ n olmalıdır.',
+      primeTooLarge: '{max} sayısını aşmayan bir asal seçin.',
+      baseRange: '2 ile 36 arasında bir taban seçin.',
+      periodTooLong: 'Basamaklar ilk {max} basamakta yinelenmiyor. Daha küçük bir payda seçin.',
+      invalidRepeating: 'Sayıyı, devreden basamaklar parantez içinde olacak şekilde 0,1(6) gibi yazın.',
+      invalidCoins: 'Virgül veya boşlukla ayrılmış pozitif tam sayılar girin.',
+      coinTooLarge: 'Para değerleri en çok {max} olabilir.',
+      tooManyCoins: 'En çok {max} farklı para kullanın.',
+      smallestCoinTooLarge: 'En küçük para en çok {max} olabilir.',
+      coinsShareFactor:
+        'Her para {d} sayısının katı olduğundan sonsuz sayıda tutar ödenemez ve bunların en büyüğü yoktur.',
+      elgamalSecretRange: 'Gizli anahtar x ve rastgele k, 1 ile {max} arasında olmalıdır.',
+      elgamalMessageRange: 'Mesaj 1 ≤ m < {p} koşulunu sağlamalıdır.',
+      baseBelowN: '2 ile {max} arasında bir a tabanı seçin.',
     },
 
     wiki: {
@@ -2106,7 +2698,7 @@ export const translations = {
           summary:
             'Legendre sembolünü, asal çarpanlarının sembollerini çarparak pozitif tek her n modülüne genişletir.',
           details:
-            'n çarpanlarına ayrılmadan karşılıklılıkla hesaplanabilir. Dikkat: (a/n) = +1 olması a’nın n modülüne göre karesel kalan olduğunu göstermez; yalnızca (a/n) = −1 olmadığını kanıtlar.',
+            'n çarpanlarına ayrılmadan karşılıklılıkla hesaplanabilir. Dikkat: (a/n) = +1 olması a’nın n modülüne göre karesel kalan olduğunu göstermez; karesel kalan olmadığını ise (a/n) = −1 kanıtlar.',
         },
       },
     },

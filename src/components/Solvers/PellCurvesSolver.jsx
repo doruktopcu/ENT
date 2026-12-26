@@ -3,6 +3,7 @@ import { Infinity as InfinityIcon, Spline } from 'lucide-react';
 import { parseBigInt } from '../../utils/numberTheoryEngine';
 import { mordellPoints, pellEquation } from '../../utils/bookEngineTier2';
 import { useApp } from '../../context/AppContext';
+import { MordellGraph, PellGraph } from './panels/SolverGraphs';
 import { useAutoSaveHistory, useSolverState } from '../../hooks/useSolverState';
 import {
   EngineMessage,
@@ -40,7 +41,7 @@ export default function PellCurvesSolver() {
 
   let summary = null;
   if (pell?.ok) summary = `x^2 - ${pell.d}y^2 = 1: \\; (${pell.fundamental.x}, ${pell.fundamental.y})`;
-  if (mordell?.ok) summary = `y^2 = x^3 + (${mordell.k}): \\; ${mordell.points.length} \\text{ pts}, |x| \\le ${mordell.bound}`;
+  if (mordell?.ok) summary = `y^2 = x^3 + (${mordell.k}): \\; \\#\\{(x, y) : |x| \\le ${mordell.bound}\\} = ${mordell.points.length}`;
   useAutoSaveHistory('pell_curves', values, summary);
 
   const field = (key, labelKey, invalid) => (
@@ -83,6 +84,7 @@ export default function PellCurvesSolver() {
             <p className="text-xs text-slate-400 leading-relaxed">{t('solvers.curves.cfExplain', { length: pell.periodLength })}</p>
             <MathBox math={pell.cfLatex} />
             <MathBox math={`(x_1, y_1) = (${pell.fundamental.x}, ${pell.fundamental.y})`} />
+            <PellGraph pell={pell} />
             <p className="text-xs text-slate-400 leading-relaxed">{t('solvers.curves.compositionExplain')}</p>
             <MathBox math={pell.compositionLatex} />
             <ScrollableTable maxHeightClass="max-h-64 overflow-y-auto">
@@ -128,6 +130,7 @@ export default function PellCurvesSolver() {
                 ))}
               </ul>
             )}
+            <MordellGraph mordell={mordell} />
             <p className="text-xs text-slate-400 leading-relaxed">{t('solvers.curves.mordellNote')}</p>
           </Panel>
         ))}

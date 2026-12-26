@@ -9,6 +9,7 @@ import {
   rsaCipher,
   secretSharing,
 } from '../../utils/numberTheoryEngine';
+import { elGamal } from '../../utils/extraEngine';
 import MathRender from '../MathRender';
 import { useApp } from '../../context/AppContext';
 import { useAutoSaveHistory, useSolverState } from '../../hooks/useSolverState';
@@ -30,6 +31,7 @@ const MODES = [
   { id: 'affine', labelKey: 'solvers.crypto.modeAffine' },
   { id: 'exponent', labelKey: 'solvers.crypto.modeExponent' },
   { id: 'dh', labelKey: 'solvers.crypto.modeDh' },
+  { id: 'elgamal', labelKey: 'solvers.crypto.modeElgamal' },
   { id: 'rsa', labelKey: 'solvers.crypto.modeRsa' },
   { id: 'sharing', labelKey: 'solvers.crypto.modeSharing' },
 ];
@@ -61,6 +63,11 @@ const DEFAULTS = {
   dhG: '55',
   dhM: '130',
   dhN: '123',
+  egP: '467',
+  egG: '2',
+  egX: '153',
+  egK: '197',
+  egM: '331',
   rsaBlock: '2',
   rsaP: '89',
   rsaQ: '97',
@@ -179,6 +186,8 @@ export default function CryptographySolver() {
         return exponentCipher({ message, mode: inputMode, blockSize: values.expBlock, p: values.expP, e: values.expE });
       case 'dh':
         return diffieHellman(values.dhP, values.dhG, values.dhM, values.dhN);
+      case 'elgamal':
+        return elGamal({ p: values.egP, g: values.egG, x: values.egX, k: values.egK, m: values.egM });
       case 'rsa':
         return rsaCipher({
           message,
@@ -205,6 +214,7 @@ export default function CryptographySolver() {
     if (mode === 'affine') summary = `${result.encryptLatex} : \\{${result.cipher.join(', ')}\\}`;
     if (mode === 'exponent') summary = `p = ${result.p},\\; e = ${result.e},\\; f = ${result.f}`;
     if (mode === 'dh') summary = `K \\equiv ${result.aliceKey} \\pmod{${result.p}}`;
+    if (mode === 'elgamal') summary = `(c_1, c_2) = (${result.c1}, ${result.c2}),\\; m = ${result.recovered}`;
     if (mode === 'rsa') summary = `(n, e) = (${result.n}, ${result.e}),\\; d = ${result.d}`;
     if (mode === 'sharing') summary = `K_0 = ${result.K0},\\; k = (${result.keys.map((k) => k.key).join(', ')})`;
   }
@@ -254,6 +264,16 @@ export default function CryptographySolver() {
             {field('dhG', 'fields.baseG')}
             {field('dhM', 'fields.aliceSecret')}
             {field('dhN', 'fields.bobSecret')}
+          </div>
+        )}
+
+        {mode === 'elgamal' && (
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {field('egP', 'fields.primeP')}
+            {field('egG', 'fields.baseG')}
+            {field('egX', 'fields.privateKeyX')}
+            {field('egK', 'fields.randomK')}
+            {field('egM', 'fields.messageNumber')}
           </div>
         )}
 
@@ -344,6 +364,20 @@ export default function CryptographySolver() {
               {!result.isPrimitiveRoot && (
                 <p className="text-xs text-amber-400">{t('solvers.crypto.dhNotGenerator', { g: result.g, p: result.p })}</p>
               )}
+            </Panel>
+          )}
+
+          {mode === 'elgamal' && (
+            <Panel tone="amber">
+              <PanelHeading Icon={KeyRound} tone="amber">
+                {t('solvers.crypto.elgamalHeading')}
+              </PanelHeading>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <MathBox math={`(p, g, h) = (${result.p}, ${result.g}, ${result.h})`} />
+                <MathBox math={`(c_1, c_2) = (${result.c1}, ${result.c2})`} />
+              </div>
+              <StepList steps={result.steps} />
+              <p className="text-xs text-amber-400">{t('solvers.crypto.elgamalWarning')}</p>
             </Panel>
           )}
 
