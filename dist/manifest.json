@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Number Theory Lab",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Number theory solvers with step-by-step derivations: gcd to CRT, primitive roots, RSA, primality tests, sums of squares and π(x).",
   "action": {
     "default_popup": "popup.html",

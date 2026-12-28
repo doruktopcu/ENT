@@ -1,13 +1,13 @@
-# Chrome Web Store submission — Number Theory Lab 1.2.0
+# Chrome Web Store submission — Number Theory Lab 1.2.1
 
 Everything the Developer Dashboard asks for, ready to paste. Upload package:
-`release/number-theory-lab-1.2.0.zip`, built with `npm run package`.
+`release/number-theory-lab-1.2.1.zip`, built with `npm run package`.
 
 ## Package
 
 | Item | Value |
 | --- | --- |
-| Manifest | V3, version `1.2.0` |
+| Manifest | V3, version `1.2.1` |
 | Permissions | **None** (no `permissions`, `host_permissions` or content scripts) |
 | Remote code | None — React, KaTeX, fonts and styles are bundled |
 | Network requests | None. The only URLs are reference links the user clicks (Wikipedia, MathWorld, the free online textbook) |
@@ -45,6 +45,11 @@ Everything the Developer Dashboard asks for, ready to paste. Upload package:
 **Detailed description (Turkish, optional second listing language):**
 
 > Number Theory Lab, temel sayılar teorisi için çevrimdışı bir çalışma ortamıdır. 22 çözücünün her biri yalnızca sonucu değil, tam çıkarımı gösterir ve kesin büyük tam sayı aritmetiği kullanır: Öklid ve Bezout, Çin Kalan Teoremi, Hensel yükseltmesi, ilkel kökler ve ayrık logaritmalar, karesel kalanlar, RSA ve Diffie–Hellman, asallık testleri ve çarpanlama, kareler toplamı, Pell denklemi, aritmetik fonksiyonlar, π(x) ve ζ(s), sürekli kesirler, devirli ondalık açılımlar, binom katsayıları, para problemi ve eliptik eğriler. Grafikler girdiğiniz sayılara göre çizilir. Hesap yoktur, izin istemez, hiçbir veri tarayıcınızdan çıkmaz.
+
+## What’s new in 1.2.1
+
+> • Importing a history file now reports the right number of entries and no longer duplicates them
+> • The Chinese Remainder solver fits on narrow screens
 
 ## What’s new in 1.2.0
 

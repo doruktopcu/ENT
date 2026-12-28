@@ -35,7 +35,7 @@ import FactorialsSolver from './components/Solvers/FactorialsSolver';
 import DecimalExpansionsSolver from './components/Solvers/DecimalExpansionsSolver';
 import CoinProblemSolver from './components/Solvers/CoinProblemSolver';
 
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.2.1';
 
 /** A lookup table beats a dozen chained `&&` expressions in the render tree. */
 const SOLVERS = {
