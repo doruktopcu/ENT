@@ -14,10 +14,14 @@ const rootDir = dirname(fileURLToPath(import.meta.url));
  * config copied them a second time by hand.
  */
 function copyExtensionManifest() {
+  let outDir;
   return {
     name: 'copy-extension-manifest',
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir);
+    },
     closeBundle() {
-      copyFileSync(resolve(rootDir, 'manifest.json'), resolve(rootDir, 'dist', 'manifest.json'));
+      copyFileSync(resolve(rootDir, 'manifest.json'), resolve(outDir, 'manifest.json'));
     },
   };
 }

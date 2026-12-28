@@ -294,22 +294,18 @@ export function AppProvider({ children }) {
 
     if (valid.length === 0) return { ok: false, code: 'importNoEntries' };
 
-    let added = 0;
-    setHistory((prev) => {
-      const seen = new Set(prev.map((item) => item.id));
-      const fresh = valid
-        .map((item) => ({
-          ...item,
-          id: seen.has(item.id) ? `${item.id}-${Math.random().toString(36).slice(2, 8)}` : item.id,
-        }))
-        .filter((item) => !seen.has(item.id));
+    // Skip entries already in the log, so importing a file twice is harmless.
+    // Worked out here, not in the state updater: React runs that later, after
+    // the count below has been returned.
+    const seen = new Set(history.map((item) => item.id));
+    const fresh = valid
+      .map((item) => (item.id ? item : { ...item, id: `import-${Math.random().toString(36).slice(2, 10)}` }))
+      .filter((item) => !seen.has(item.id) && seen.add(item.id));
+    const limit = historyLimitRef.current;
+    setHistory((prev) => [...fresh, ...prev].slice(0, limit));
 
-      added = fresh.length;
-      return [...fresh, ...prev].slice(0, historyLimitRef.current);
-    });
-
-    return { ok: true, imported: valid.length, added };
-  }, []);
+    return { ok: true, imported: valid.length, added: Math.min(fresh.length, limit) };
+  }, [history]);
 
   /**
    * Approximate bytes this extension occupies in localStorage.

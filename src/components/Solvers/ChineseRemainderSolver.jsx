@@ -73,7 +73,7 @@ export default function ChineseRemainderSolver() {
               <span className="text-xs text-amber-400 font-mono font-bold w-6 shrink-0">
                 #{index + 1}
               </span>
-              <div className="flex items-center gap-2 flex-1 min-w-0">
+              <div className="flex items-center gap-2 min-w-0 order-last basis-full sm:order-none sm:basis-0 sm:flex-1">
                 {/* Rows saved before coefficients existed have no `c`. */}
                 <input
                   type="text"
@@ -83,7 +83,7 @@ export default function ChineseRemainderSolver() {
                   aria-label={`${t('fields.coefficientC')} #${index + 1}`}
                   aria-invalid={parseBigInt(congruence.c ?? '1') === null}
                   onChange={(event) => updateCongruence(index, 'c', event.target.value)}
-                  className="math-input w-14 text-center"
+                  className="math-input w-14 min-w-0 text-center"
                 />
                 <span className="text-xs text-slate-400 font-mono shrink-0">x ≡</span>
                 <input
@@ -94,7 +94,7 @@ export default function ChineseRemainderSolver() {
                   aria-label={`${t('fields.remainderA')} #${index + 1}`}
                   aria-invalid={parseBigInt(congruence.a) === null}
                   onChange={(event) => updateCongruence(index, 'a', event.target.value)}
-                  className="math-input w-20 text-center"
+                  className="math-input w-20 min-w-0 text-center"
                 />
                 <span className="text-xs text-slate-400 font-mono shrink-0">(mod</span>
                 <input
@@ -107,7 +107,7 @@ export default function ChineseRemainderSolver() {
                     parseBigInt(congruence.m) === null || parseBigInt(congruence.m) <= 0n
                   }
                   onChange={(event) => updateCongruence(index, 'm', event.target.value)}
-                  className="math-input w-24 text-center"
+                  className="math-input w-24 min-w-0 text-center"
                 />
                 <span className="text-xs text-slate-400 font-mono shrink-0">)</span>
               </div>
@@ -117,7 +117,7 @@ export default function ChineseRemainderSolver() {
                   onClick={() => removeCongruence(index)}
                   aria-label={t('solvers.removeCongruence')}
                   title={t('solvers.removeCongruence')}
-                  className="text-slate-500 hover:text-rose-400 p-1 transition-colors"
+                  className="ml-auto text-slate-500 hover:text-rose-400 p-1 transition-colors"
                 >
                   <Trash2 className="w-4 h-4" aria-hidden="true" />
                 </button>

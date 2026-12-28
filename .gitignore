@@ -10,6 +10,11 @@ node_modules/
 # Web layer for the native apps (npm run build:app)
 dist-app/
 
+# Browser tests (npm run test:e2e)
+dist-e2e/
+test-results/
+playwright-report/
+
 # Packaged extension artifacts
 *.zip
 *.crx

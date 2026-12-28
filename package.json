@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test \"src/**/*.test.js\"",
+    "test:e2e": "vite build --outDir dist-e2e --emptyOutDir --logLevel warn && playwright test",
     "build:app": "vite build --mode app && cap sync",
     "icons:app": "node scripts/generate_icons.js --app",
     "icons": "node scripts/generate_icons.js",
@@ -30,6 +31,7 @@
   "devDependencies": {
     "@capacitor/cli": "^8.7.2",
     "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.1",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",

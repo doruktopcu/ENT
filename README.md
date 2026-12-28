@@ -96,6 +96,7 @@ npm run dev
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serve the built `dist/` locally |
 | `npm test` | Run the engine, settings and i18n test suites |
+| `npm run test:e2e` | Build into `dist-e2e/` and run the Playwright browser tests |
 | `npm run lint` | ESLint (React, hooks and jsx-a11y rules) |
 | `npm run lint:fix` | ESLint with autofix |
 | `npm run build:app` | Build the web layer for the iOS / Android / Mac apps and sync it (see [docs/APP_STORES.md](docs/APP_STORES.md)) |
@@ -116,6 +117,12 @@ English and Turkish trees have identical key paths and placeholders, that no str
 and that no Turkish-only term (EBOB, EKOK, TKS, İKS) appears in English-facing copy. The settings
 tests cover clamping, enum validation and recovery from junk in storage.
 
+`npm run test:e2e` runs Playwright in Chromium against a production build. It opens every solver in
+every mode, in both languages, at desktop and phone width, and fails on console errors, requests
+leaving the app, broken formulas, untranslated text or sideways scrolling. It also covers search,
+history, import and export, language and theme, and loads the build as a real Chrome extension.
+Install the browser once with `npx playwright install chromium`.
+
 ### Project layout
 
 ```
@@ -132,6 +139,7 @@ src/
   components/SettingsPage.jsx   The settings surface.
   components/                   UI, one component per solver.
 docs/BOOK_SOURCES.md            What was taken from the reference textbook, and where.
+e2e/                            Playwright browser tests.
 scripts/generate_icons.js       Renders the extension icons from code.
 ent.py                          Standalone Python engine (the original nine solvers).
 ```
